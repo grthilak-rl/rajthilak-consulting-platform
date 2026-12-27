@@ -212,6 +212,11 @@
 /* ============================================
    SIGN IN / DASHBOARD LINK
    ============================================ */
+.nav-auth {
+  display: flex;
+  gap: var(--space-2);
+}
+
 .nav-signin {
   font-size: 0.875rem;
   font-weight: 500;
@@ -306,7 +311,7 @@ html.dark .nav.scrolled {
 }
 
 /* The full logo crowds the links below this width. */
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .nav-logo .nav-logo-full {
     display: none;
   }
@@ -316,11 +321,18 @@ html.dark .nav.scrolled {
   }
 }
 
+@media (max-width: 860px) {
+  .nav-links {
+    gap: var(--space-5);
+  }
+}
+
 @media (max-width: 768px) {
   .nav-links {
     display: none;
   }
 
+  .nav-auth,
   .nav-signin {
     display: none;
   }

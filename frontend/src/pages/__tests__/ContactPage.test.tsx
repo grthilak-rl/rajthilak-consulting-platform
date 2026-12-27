@@ -6,8 +6,10 @@ import ContactPage from "../ContactPage";
 
 const mockSubmitRequirement = vi.fn();
 
+const mockGetToken = vi.fn<() => string | null>(() => null);
 vi.mock("../../api/client", () => ({
   submitRequirement: (...args: unknown[]) => mockSubmitRequirement(...args),
+  getToken: () => mockGetToken(),
 }));
 
 vi.mock("../../components/Layout", () => ({
@@ -78,6 +80,42 @@ describe("ContactPage", () => {
       expect(screen.getByText("Thank You!")).toBeInTheDocument();
     });
     expect(mockSubmitRequirement).toHaveBeenCalled();
+  });
+
+  it("invites visitors to create an account after submitting", async () => {
+    mockSubmitRequirement.mockResolvedValue({ id: "new-req" });
+    const user = userEvent.setup();
+    renderContact();
+
+    await user.type(screen.getByLabelText(/Full Name/), "John Doe");
+    await user.type(screen.getByLabelText(/Email Address/), "john@test.com");
+    await user.type(screen.getByLabelText(/Project Title/), "AI Chatbot");
+    await user.type(screen.getByLabelText(/Description/), "Build a chatbot");
+    await user.click(screen.getByRole("button", { name: /Submit Requirement/ }));
+
+    await waitFor(() => {
+      expect(screen.getByText("Thank You!")).toBeInTheDocument();
+    });
+    expect(screen.getByRole("link", { name: "Create an account" })).toHaveAttribute("href", "/register");
+  });
+
+  it("hides the account invitation when logged in", async () => {
+    mockGetToken.mockReturnValue("token");
+    mockSubmitRequirement.mockResolvedValue({ id: "new-req" });
+    const user = userEvent.setup();
+    renderContact();
+
+    await user.type(screen.getByLabelText(/Full Name/), "John Doe");
+    await user.type(screen.getByLabelText(/Email Address/), "john@test.com");
+    await user.type(screen.getByLabelText(/Project Title/), "AI Chatbot");
+    await user.type(screen.getByLabelText(/Description/), "Build a chatbot");
+    await user.click(screen.getByRole("button", { name: /Submit Requirement/ }));
+
+    await waitFor(() => {
+      expect(screen.getByText("Thank You!")).toBeInTheDocument();
+    });
+    expect(screen.queryByRole("link", { name: "Create an account" })).not.toBeInTheDocument();
+    mockGetToken.mockReturnValue(null);
   });
 
   it("shows API error message on failure", async () => {

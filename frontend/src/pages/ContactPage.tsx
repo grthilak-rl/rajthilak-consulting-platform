@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
-import { submitRequirement } from '../api/client';
+import { submitRequirement, getToken } from '../api/client';
 import './ContactPage.css';
 
 interface RequirementForm {
@@ -47,6 +47,7 @@ export default function ContactPage() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const successRef = useRef<HTMLElement>(null);
   const [apiError, setApiError] = useState('');
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
@@ -91,10 +92,16 @@ export default function ContactPage() {
     }
   }
 
+  // The form is scrolled down when submitted; show the thank-you from the top.
+  // scrollIntoView also resets the section's own scroll on short screens.
+  useEffect(() => {
+    if (success) successRef.current?.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+  }, [success]);
+
   if (success) {
     return (
       <Layout>
-        <section className="success-page">
+        <section className="success-page" ref={successRef}>
           <div className="success-page-content animate-in">
             <div className="success-icon">
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -106,6 +113,11 @@ export default function ContactPage() {
             <p className="success-page-subtitle">
               Your requirement has been submitted successfully. I'll review it and get back to you within 24 hours with a plan of action.
             </p>
+            {!getToken() && (
+              <p className="success-page-account">
+                <Link to="/register">Create an account</Link> to track your project's progress
+              </p>
+            )}
             <div className="success-steps">
               <div className="success-step">
                 <div className="success-step-num">1</div>

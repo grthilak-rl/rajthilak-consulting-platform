@@ -79,9 +79,14 @@ export default function Navbar({ transparent = false }: NavbarProps) {
               Dashboard
             </Link>
           ) : (
-            <Link to="/admin/login" className="nav-signin">
-              Sign In
-            </Link>
+            <div className="nav-auth">
+              <Link to="/admin/login" className="nav-signin">
+                Sign In
+              </Link>
+              <Link to="/register" className="nav-signin">
+                Register
+              </Link>
+            </div>
           )}
           <button
             className="theme-toggle"
@@ -143,6 +148,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
                   <Link to="/admin/login">Sign In</Link>
                 )}
               </li>
+              {!token && <li><Link to="/register">Register</Link></li>}
             </ul>
             <button className="mobile-theme-toggle" onClick={toggleTheme}>
               {theme === 'light' ? (

@@ -369,6 +369,22 @@
   margin-bottom: var(--space-10);
 }
 
+.success-page-account {
+  margin-top: calc(-1 * var(--space-6));
+  margin-bottom: var(--space-10);
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.success-page-account a {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.success-page-account a:hover {
+  text-decoration: underline;
+}
+
 .success-steps {
   display: flex;
   flex-direction: column;
