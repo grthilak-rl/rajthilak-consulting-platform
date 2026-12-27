@@ -7,11 +7,13 @@ import useSectionScroll from '../hooks/useSectionScroll';
 interface LayoutProps {
   children: ReactNode;
   transparentNav?: boolean;
+  /** Full-screen snap sections. Turn off for pages that scroll freely. */
+  sectionScroll?: boolean;
 }
 
-export default function Layout({ children, transparentNav = false }: LayoutProps) {
+export default function Layout({ children, transparentNav = false, sectionScroll = true }: LayoutProps) {
   const location = useLocation();
-  useSectionScroll();
+  useSectionScroll(sectionScroll);
 
   // The footer shares the last section's screen. toArray drops sections that
   // a page skipped conditionally, so this is the last one actually shown.
@@ -23,11 +25,20 @@ export default function Layout({ children, transparentNav = false }: LayoutProps
       <Navbar transparent={transparentNav} />
       <main>
         <div className="page-transition" key={location.pathname}>
-          {sections}
-          <div className="section-group section-last" key="section-last">
-            {lastSection}
-            <Footer />
-          </div>
+          {sectionScroll ? (
+            <>
+              {sections}
+              <div className="section-group section-last" key="section-last">
+                {lastSection}
+                <Footer />
+              </div>
+            </>
+          ) : (
+            <>
+              {children}
+              <Footer />
+            </>
+          )}
         </div>
       </main>
     </>

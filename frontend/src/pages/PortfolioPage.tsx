@@ -156,7 +156,7 @@ export default function PortfolioPage() {
   const featuredProject = filteredProjects.find((p) => p.featured);
   const regularProjects = filteredProjects.filter((p) => !p.featured);
 
-  // The projects are a screen below the filters, so bring them into view.
+  // Start the filtered results right below the sticky filter bar.
   // Smooth or instant comes from the page's scroll-behavior.
   const scrollToProjects = () => projectsRef.current?.scrollIntoView();
 
@@ -164,6 +164,8 @@ export default function PortfolioPage() {
     setSelectedIndustry(industry);
     scrollToProjects();
   };
+
+  const shownCount = regularProjects.length + (featuredProject ? 1 : 0);
 
   const toggleTech = (tech: string) => {
     setSelectedTech((prev) =>
@@ -173,65 +175,77 @@ export default function PortfolioPage() {
   };
 
   return (
-    <Layout>
+    <Layout sectionScroll={false}>
       {/* Hero Section */}
       <section className="portfolio-hero">
-        <div className="portfolio-hero-overline animate-in">{heroOverline}</div>
-        <h1 className="animate-in delay-1" dangerouslySetInnerHTML={{ __html: heroHeading }} />
-        <p className="portfolio-hero-subtitle animate-in delay-2">
-          {heroSubtitle}
-        </p>
+        <div className="portfolio-hero-inner">
+          <div>
+            <div className="portfolio-hero-overline animate-in">{heroOverline}</div>
+            <h1 className="animate-in delay-1" dangerouslySetInnerHTML={{ __html: heroHeading }} />
+            <p className="portfolio-hero-subtitle animate-in delay-2">
+              {heroSubtitle}
+            </p>
+          </div>
 
-        <div className="portfolio-hero-stats animate-in delay-3">
-          <div className="stat">
-            <div className="stat-number" ref={industryCount.ref}>{industryCount.count}+</div>
-            <div className="stat-label">Industries</div>
-          </div>
-          <div className="stat">
-            <div className="stat-number" ref={projectCount.ref}>{projectCount.count}+</div>
-            <div className="stat-label">Projects Delivered</div>
-          </div>
-          <div className="stat">
-            <div className="stat-number" ref={techCount.ref}>{techCount.count}+</div>
-            <div className="stat-label">Technologies</div>
+          <div className="portfolio-hero-stats animate-in delay-3">
+            <div className="stat">
+              <div className="stat-number" ref={industryCount.ref}>{industryCount.count}+</div>
+              <div className="stat-label">Industries</div>
+            </div>
+            <div className="stat">
+              <div className="stat-number" ref={projectCount.ref}>{projectCount.count}+</div>
+              <div className="stat-label">Projects Delivered</div>
+            </div>
+            <div className="stat">
+              <div className="stat-number" ref={techCount.ref}>{techCount.count}+</div>
+              <div className="stat-label">Technologies</div>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Filter Bar */}
-        <div className="filter-section animate-in delay-4">
-          <div className="filter-bar">
-            <span className="filter-label">Filter by</span>
+      {/* Filter Bar: sticks below the navbar */}
+      <div className="filter-section">
+        <div className="filter-bar">
+          <div className="filter-group" role="group" aria-label="Filter by industry">
             {industries.map((industry) => (
               <button
                 key={industry}
                 className={`filter-pill ${selectedIndustry === industry ? 'active' : ''}`}
+                aria-pressed={selectedIndustry === industry}
+                title={industry}
                 onClick={() => selectIndustry(industry)}
               >
-                {industry}
+                <span className="filter-pill-text">{industry}</span>
               </button>
             ))}
-            {techFilters.length > 0 && (
-              <>
-                <div className="filter-divider"></div>
-                <span className="filter-label">Tech</span>
+          </div>
+          {techFilters.length > 0 && (
+            <>
+              <div className="filter-divider"></div>
+              <div className="filter-group" role="group" aria-label="Filter by technology">
                 {techFilters.map((tech) => (
                   <button
                     key={tech}
                     className={`filter-pill ${selectedTech.includes(tech) ? 'active' : ''}`}
+                    aria-pressed={selectedTech.includes(tech)}
                     onClick={() => toggleTech(tech)}
                   >
                     {tech}
                   </button>
                 ))}
-              </>
-            )}
-          </div>
+              </div>
+            </>
+          )}
         </div>
-      </section>
+      </div>
 
       {/* Projects */}
       <section ref={projectsRef} className="projects-section reveal" data-index={0}>
         <div className={`section-reveal ${visibleElements.has(0) ? 'visible' : ''}`}>
+          <div className="projects-showing" aria-live="polite">
+            {loading ? ' ' : `Showing ${shownCount} ${shownCount === 1 ? 'project' : 'projects'}`}
+          </div>
           {loading && caseStudies.length === 0 ? (
             <div className="projects-grid">
               <div className="section-label">Featured Project</div>
@@ -309,12 +323,9 @@ export default function PortfolioPage() {
                 </>
               )}
 
-              {/* Hidden when only the featured project matches. Kept when nothing
-                  matches, so the section isn't blank. */}
-              {(regularProjects.length > 0 || !featuredProject) && (
+              {regularProjects.length > 0 && (
                 <div className="projects-header">
                   <h2>All Projects</h2>
-                  <span className="projects-count">{regularProjects.length} projects</span>
                 </div>
               )}
               {regularProjects.map((project) => (
@@ -341,7 +352,7 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      {/* Skills Overview and CTA (Layout adds the footer to this section) */}
+      {/* Skills Overview and CTA */}
       <section className="skills-section reveal" data-index={1}>
         <div className={`section-reveal ${visibleElements.has(1) ? 'visible' : ''}`}>
           <div className="skills-card">

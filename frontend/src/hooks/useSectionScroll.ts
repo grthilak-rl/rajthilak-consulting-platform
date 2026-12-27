@@ -11,9 +11,11 @@ const PARTIAL_STEP = 0.8;
 // Fallback for browsers without the scrollend event.
 const SCROLL_TIMEOUT_MS = 1000;
 
-/** Enables scroll-snap sections and Up/Down arrow navigation while mounted. */
-export default function useSectionScroll() {
+/** Turns on scroll-snap sections and Up/Down arrow navigation while mounted and enabled. */
+export default function useSectionScroll(enabled = true) {
   useEffect(() => {
+    if (!enabled) return;
+
     const root = document.documentElement;
     root.classList.add(ROOT_CLASS);
 
@@ -101,5 +103,5 @@ export default function useSectionScroll() {
       window.removeEventListener('wheel', clearPending);
       window.removeEventListener('touchstart', clearPending);
     };
-  }, []);
+  }, [enabled]);
 }
