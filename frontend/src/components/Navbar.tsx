@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { getToken, getRole } from '../api/client';
 import Logo from './Logo';
+import LogoutButton from './LogoutButton';
 import ThemeToggle from './ThemeToggle';
 import useTheme from '../hooks/useTheme';
 import './Navbar.css';
@@ -76,9 +77,12 @@ export default function Navbar({ transparent = false }: NavbarProps) {
             </li>
           </ul>
           {token ? (
-            <Link to={dashboardPath} className="nav-signin">
-              Dashboard
-            </Link>
+            <div className="nav-auth">
+              <Link to={dashboardPath} className="nav-signin">
+                Dashboard
+              </Link>
+              <LogoutButton />
+            </div>
           ) : (
             <div className="nav-auth">
               <Link to="/admin/login" className="nav-signin">
@@ -127,7 +131,13 @@ export default function Navbar({ transparent = false }: NavbarProps) {
                   <Link to="/admin/login">Sign In</Link>
                 )}
               </li>
-              {!token && <li><Link to="/register">Register</Link></li>}
+              <li>
+                {token ? (
+                  <LogoutButton className="mobile-menu-logout" />
+                ) : (
+                  <Link to="/register">Register</Link>
+                )}
+              </li>
             </ul>
             <button className="mobile-theme-toggle" onClick={toggleTheme}>
               {theme === 'light' ? (

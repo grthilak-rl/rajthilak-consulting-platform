@@ -36,6 +36,16 @@
   height: 48px;
 }
 
+.admin-logo .admin-logo-compact {
+  display: none;
+}
+
+.admin-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
 .admin-tabs {
   display: flex;
   gap: var(--space-2);
@@ -68,5 +78,16 @@
 @media (max-width: 768px) {
   .admin-topbar {
     padding: var(--space-4) var(--space-5) 0;
+  }
+}
+
+/* Too narrow for the full logo next to the buttons. */
+@media (max-width: 380px) {
+  .admin-logo .admin-logo-full {
+    display: none;
+  }
+
+  .admin-logo .admin-logo-compact {
+    display: inline-flex;
   }
 }

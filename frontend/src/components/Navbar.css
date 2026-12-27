@@ -196,7 +196,8 @@
   gap: var(--space-6);
 }
 
-.mobile-menu-links a {
+.mobile-menu-links a,
+.mobile-menu-logout {
   font-size: 1.125rem;
   font-weight: 500;
   color: var(--color-text);
@@ -210,7 +211,7 @@
 }
 
 /* ============================================
-   SIGN IN / DASHBOARD LINK
+   SIGN IN / REGISTER / DASHBOARD / LOGOUT
    ============================================ */
 .nav-auth {
   display: flex;
@@ -219,6 +220,7 @@
 
 .nav-signin {
   font-size: 0.875rem;
+  line-height: inherit;
   font-weight: 500;
   color: var(--color-text-secondary);
   text-decoration: none;
@@ -311,8 +313,7 @@ html.dark .nav.scrolled {
     display: none;
   }
 
-  .nav-auth,
-  .nav-signin {
+  .nav-auth {
     display: none;
   }
 

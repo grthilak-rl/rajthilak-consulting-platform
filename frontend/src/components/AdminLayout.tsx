@@ -4,6 +4,7 @@ import { getRole } from "../api/client";
 import type { UserRole } from "../types";
 import useTheme from "../hooks/useTheme";
 import Logo from "./Logo";
+import LogoutButton from "./LogoutButton";
 import ThemeToggle from "./ThemeToggle";
 import "./AdminLayout.css";
 
@@ -80,9 +81,13 @@ export default function AdminLayout() {
         <div className="admin-topbar-inner">
           <div className="admin-topbar-row">
             <Link to="/" className="admin-logo">
-              <Logo variant="horizontal" />
+              <Logo variant="horizontal" className="admin-logo-full" />
+              <Logo variant="mark" className="admin-logo-compact" />
             </Link>
-            <ThemeToggle theme={theme} onToggle={toggleTheme} />
+            <div className="admin-topbar-actions">
+              <LogoutButton />
+              <ThemeToggle theme={theme} onToggle={toggleTheme} />
+            </div>
           </div>
           <nav className="admin-tabs" ref={tabsRef} aria-label="Admin sections">
             {tabs.map((tab) => {

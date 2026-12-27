@@ -24,7 +24,7 @@ describe("AdminLayout", () => {
 
   it("shows the home logo, every tab and the page for admins", () => {
     renderAt("/admin/dashboard");
-    expect(screen.getByRole("link", { name: "Rajthilak Consulting" })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: /Rajthilak Consulting/ })).toHaveAttribute("href", "/");
     expect(tabs()).toEqual([
       ["Dashboard", "/admin/dashboard"],
       ["Manage Portfolio", "/admin/portfolio"],

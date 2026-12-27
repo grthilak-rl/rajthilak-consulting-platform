@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { ApiError, fetchRequirements, setToken } from "../api/client";
 import type { Requirement } from "../types";
 import "./AdminDashboard.css";
@@ -75,11 +75,6 @@ export default function AdminDashboard() {
     return { total, newCount, inProgress, completed };
   }, [requirements]);
 
-  function handleLogout() {
-    setToken(null);
-    navigate("/");
-  }
-
   if (loading) {
     return (
       <div className="admin-dash">
@@ -122,20 +117,6 @@ export default function AdminDashboard() {
         {/* Header */}
         <div className="admin-dash-header">
           <h1>Dashboard</h1>
-          <div className="admin-dash-actions">
-            <Link to="/" className="btn-view-site">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M6 3H3a1 1 0 00-1 1v9a1 1 0 001 1h9a1 1 0 001-1v-3M9 1h6m0 0v6m0-6L8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              View Site
-            </Link>
-            <button className="btn-logout" onClick={handleLogout}>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M6 2H3a1 1 0 00-1 1v10a1 1 0 001 1h3M11 11l3-3-3-3M14 8H6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              Logout
-            </button>
-          </div>
         </div>
 
         {/* Stats */}

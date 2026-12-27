@@ -154,33 +154,6 @@ describe("AdminDashboard", () => {
     expect(screen.queryByText("Data Pipeline")).not.toBeInTheDocument();
   });
 
-  it("has View Site link pointing to /", async () => {
-    mockFetchRequirements.mockResolvedValue(MOCK_REQUIREMENTS);
-    renderDashboard();
-
-    await waitFor(() => {
-      expect(screen.getByText("View Site")).toBeInTheDocument();
-    });
-
-    const link = screen.getByText("View Site").closest("a");
-    expect(link).toHaveAttribute("href", "/");
-  });
-
-  it("logout clears token and navigates to the home page", async () => {
-    mockFetchRequirements.mockResolvedValue(MOCK_REQUIREMENTS);
-    const user = userEvent.setup();
-    renderDashboard();
-
-    await waitFor(() => {
-      expect(screen.getByText("Logout")).toBeInTheDocument();
-    });
-
-    await user.click(screen.getByText("Logout"));
-
-    expect(mockSetToken).toHaveBeenCalledWith(null);
-    expect(mockNavigate).toHaveBeenCalledWith("/");
-  });
-
   it("shows error state on fetch failure", async () => {
     mockFetchRequirements.mockRejectedValue(new Error("Server error"));
     renderDashboard();
