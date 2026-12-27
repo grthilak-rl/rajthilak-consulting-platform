@@ -14,10 +14,11 @@
 
 .footer-brand {
   display: flex;
+  flex-shrink: 0;
 }
 
 .footer-brand .logo {
-  height: 22px;
+  height: 36px;
 }
 
 .footer-links {

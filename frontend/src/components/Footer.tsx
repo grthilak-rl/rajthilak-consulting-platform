@@ -7,14 +7,14 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <Logo variant="mark" />
+          <Logo variant="horizontal" />
         </div>
         <ul className="footer-links">
           <li><Link to="/">Home</Link></li>
           <li><Link to="/portfolio">Portfolio</Link></li>
           <li><Link to="/submit">Submit Requirement</Link></li>
         </ul>
-        <div className="footer-copy">2026 Raj Thilak. All rights reserved.</div>
+        <div className="footer-copy">2026 Rajthilak Consulting. All rights reserved.</div>
       </div>
     </footer>
   );
