@@ -17,6 +17,7 @@ import Register from "./pages/Register";
 import ClientPortal from "./pages/ClientPortal";
 import ClientRequirementDetail from "./pages/ClientRequirementDetail";
 import UserManagement from "./pages/UserManagement";
+import AdminLayout from "./components/AdminLayout";
 import ProtectedRoute from "./ProtectedRoute";
 import NotFoundPage from "./pages/NotFoundPage";
 
@@ -36,16 +37,19 @@ export default function App() {
       <Route path="/invite/:token" element={<AcceptInvite />} />
       <Route path="/register" element={<Register />} />
 
-      {/* Admin only */}
-      <Route path="/admin/dashboard" element={<ProtectedRoute allowedRoles={["admin"]}><AdminDashboard /></ProtectedRoute>} />
-      <Route path="/admin/requirements/:id" element={<ProtectedRoute allowedRoles={["admin"]}><RequirementDetail /></ProtectedRoute>} />
-      <Route path="/admin/users" element={<ProtectedRoute allowedRoles={["admin"]}><UserManagement /></ProtectedRoute>} />
+      {/* Admin area: shared logo and tab bar */}
+      <Route element={<ProtectedRoute allowedRoles={["admin", "editor"]}><AdminLayout /></ProtectedRoute>}>
+        {/* Admin only */}
+        <Route path="/admin/dashboard" element={<ProtectedRoute allowedRoles={["admin"]}><AdminDashboard /></ProtectedRoute>} />
+        <Route path="/admin/requirements/:id" element={<ProtectedRoute allowedRoles={["admin"]}><RequirementDetail /></ProtectedRoute>} />
+        <Route path="/admin/users" element={<ProtectedRoute allowedRoles={["admin"]}><UserManagement /></ProtectedRoute>} />
 
-      {/* Admin + Editor */}
-      <Route path="/admin/portfolio" element={<ProtectedRoute allowedRoles={["admin", "editor"]}><PortfolioManagement /></ProtectedRoute>} />
-      <Route path="/admin/portfolio/:id" element={<ProtectedRoute allowedRoles={["admin", "editor"]}><CaseStudyForm /></ProtectedRoute>} />
-      <Route path="/admin/site" element={<ProtectedRoute allowedRoles={["admin", "editor"]}><SiteManagement /></ProtectedRoute>} />
-      <Route path="/admin/site/:id" element={<ProtectedRoute allowedRoles={["admin", "editor"]}><SiteContentForm /></ProtectedRoute>} />
+        {/* Admin + Editor */}
+        <Route path="/admin/portfolio" element={<ProtectedRoute allowedRoles={["admin", "editor"]}><PortfolioManagement /></ProtectedRoute>} />
+        <Route path="/admin/portfolio/:id" element={<ProtectedRoute allowedRoles={["admin", "editor"]}><CaseStudyForm /></ProtectedRoute>} />
+        <Route path="/admin/site" element={<ProtectedRoute allowedRoles={["admin", "editor"]}><SiteManagement /></ProtectedRoute>} />
+        <Route path="/admin/site/:id" element={<ProtectedRoute allowedRoles={["admin", "editor"]}><SiteContentForm /></ProtectedRoute>} />
+      </Route>
 
       {/* Client portal */}
       <Route path="/portal" element={<ProtectedRoute allowedRoles={["client"]}><ClientPortal /></ProtectedRoute>} />

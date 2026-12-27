@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
   ApiError,
   fetchUsers,
@@ -182,15 +182,7 @@ export default function UserManagement() {
       <div className="user-mgmt-inner">
         {/* Header */}
         <div className="user-mgmt-header">
-          <div className="user-mgmt-header-left">
-            <Link to="/admin/dashboard" className="btn-back">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M10 12L6 8l4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              Dashboard
-            </Link>
-            <h1>User Management</h1>
-          </div>
+          <h1>User Management</h1>
           <button
             className="btn-add-user"
             onClick={() => {

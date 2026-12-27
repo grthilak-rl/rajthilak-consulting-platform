@@ -335,15 +335,17 @@ export async function submitClientTestimonial(
 }
 
 // Admin: User Management
+// The collection URL needs its trailing slash: without it the backend redirects
+// to an absolute http:// URL, which browsers block on the HTTPS site.
 export async function fetchUsers(): Promise<UserInfo[]> {
-  const res = await safeFetch(`${API_BASE}/admin/users`, {
+  const res = await safeFetch(`${API_BASE}/admin/users/`, {
     headers: authHeaders(),
   });
   return handleResponse<UserInfo[]>(res);
 }
 
 export async function createUser(payload: { email: string; password: string; role: string }): Promise<UserInfo> {
-  const res = await safeFetch(`${API_BASE}/admin/users`, {
+  const res = await safeFetch(`${API_BASE}/admin/users/`, {
     method: "POST",
     headers: authHeaders(),
     body: JSON.stringify(payload),

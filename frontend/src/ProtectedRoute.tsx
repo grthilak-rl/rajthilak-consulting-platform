@@ -19,6 +19,10 @@ export default function ProtectedRoute({ children, allowedRoles }: ProtectedRout
     if (role === "client") {
       return <Navigate to="/portal" replace />;
     }
+    // Editors can't open the dashboard, so sending them there would loop.
+    if (role === "editor") {
+      return <Navigate to="/admin/portfolio" replace />;
+    }
     return <Navigate to="/admin/dashboard" replace />;
   }
 

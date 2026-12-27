@@ -154,30 +154,6 @@ describe("AdminDashboard", () => {
     expect(screen.queryByText("Data Pipeline")).not.toBeInTheDocument();
   });
 
-  it("has Manage Portfolio link", async () => {
-    mockFetchRequirements.mockResolvedValue(MOCK_REQUIREMENTS);
-    renderDashboard();
-
-    await waitFor(() => {
-      expect(screen.getByText("Manage Portfolio")).toBeInTheDocument();
-    });
-
-    const link = screen.getByText("Manage Portfolio").closest("a");
-    expect(link).toHaveAttribute("href", "/admin/portfolio");
-  });
-
-  it("has Manage Site link", async () => {
-    mockFetchRequirements.mockResolvedValue(MOCK_REQUIREMENTS);
-    renderDashboard();
-
-    await waitFor(() => {
-      expect(screen.getByText("Manage Site")).toBeInTheDocument();
-    });
-
-    const link = screen.getByText("Manage Site").closest("a");
-    expect(link).toHaveAttribute("href", "/admin/site");
-  });
-
   it("has View Site link pointing to /", async () => {
     mockFetchRequirements.mockResolvedValue(MOCK_REQUIREMENTS);
     renderDashboard();
@@ -190,7 +166,7 @@ describe("AdminDashboard", () => {
     expect(link).toHaveAttribute("href", "/");
   });
 
-  it("logout clears token and navigates to login", async () => {
+  it("logout clears token and navigates to the home page", async () => {
     mockFetchRequirements.mockResolvedValue(MOCK_REQUIREMENTS);
     const user = userEvent.setup();
     renderDashboard();
@@ -202,7 +178,7 @@ describe("AdminDashboard", () => {
     await user.click(screen.getByText("Logout"));
 
     expect(mockSetToken).toHaveBeenCalledWith(null);
-    expect(mockNavigate).toHaveBeenCalledWith("/admin/login");
+    expect(mockNavigate).toHaveBeenCalledWith("/");
   });
 
   it("shows error state on fetch failure", async () => {

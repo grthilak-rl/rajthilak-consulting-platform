@@ -131,9 +131,6 @@ export default function PortfolioManagement() {
         <div className="admin-dash-header">
           <h1>Portfolio</h1>
           <div className="admin-dash-actions">
-            <Link to="/admin/dashboard" className="btn-back-dash">
-              Back to Dashboard
-            </Link>
             <Link to="/admin/portfolio/new" className="btn-new-cs">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
