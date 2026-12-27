@@ -47,3 +47,30 @@ async def test_live_url_round_trip(client, auth_headers):
 async def test_live_url_rejects_non_http_links(client, auth_headers, bad):
     res = await _create(client, auth_headers, live_url=bad)
     assert res.status_code == 400
+
+
+async def _featured_slugs(client):
+    res = await client.get("/api/public/case-studies")
+    return [s["slug"] for s in res.json() if s["featured"]]
+
+
+@pytest.mark.anyio
+async def test_only_one_case_study_is_featured(client, auth_headers):
+    first = (await _create(client, auth_headers, slug="a", featured=True)).json()
+    second = (await _create(client, auth_headers, slug="b", featured=True)).json()
+    assert await _featured_slugs(client) == ["b"]
+
+    # Featuring through an update moves it back.
+    url = f"/api/admin/case-studies/{first['id']}"
+    res = await client.patch(url, json={"featured": True}, headers=auth_headers)
+    assert res.json()["featured"] is True
+    assert await _featured_slugs(client) == ["a"]
+
+    # Saving a non-featured project, or another field, changes nothing.
+    await _create(client, auth_headers, slug="c")
+    url = f"/api/admin/case-studies/{second['id']}"
+    await client.patch(
+        url, json={"title": "New", "featured": False}, headers=auth_headers
+    )
+    await client.patch(url, json={"title": "Newer"}, headers=auth_headers)
+    assert await _featured_slugs(client) == ["a"]

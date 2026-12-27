@@ -178,7 +178,7 @@ export default function PortfolioPage() {
   }, [caseStudies]);
 
   const featuredProject = filteredProjects.find((p) => p.featured);
-  const regularProjects = filteredProjects.filter((p) => !p.featured);
+  const regularProjects = filteredProjects.filter((p) => p !== featuredProject);
 
   // Start the filtered results right below the sticky filter bar.
   // Smooth or instant comes from the page's scroll-behavior.

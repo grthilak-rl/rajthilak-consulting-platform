@@ -240,6 +240,14 @@ async def upload_file(
 # ── Case Studies (admin or editor) ──────────────────────────
 
 
+def _clear_featured(db: Session, keep_id: Optional[UUID] = None) -> None:
+    """Unfeature every other case study: only one can be featured at a time."""
+    query = db.query(CaseStudy).filter(CaseStudy.featured.is_(True))
+    if keep_id is not None:
+        query = query.filter(CaseStudy.id != keep_id)
+    query.update({CaseStudy.featured: False}, synchronize_session=False)
+
+
 @router.get("/case-studies", response_model=list[CaseStudyAdminResponse])
 def list_case_studies_admin(
     user: CurrentUser = Depends(require_admin_or_editor),
@@ -284,6 +292,8 @@ def create_case_study(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"Slug '{body.slug}' already exists",
         )
+    if body.featured:
+        _clear_featured(db)
     study = CaseStudy(
         slug=body.slug,
         title=body.title,
@@ -353,6 +363,8 @@ def update_case_study(
         ]
     for field, value in update_data.items():
         setattr(study, field, value)
+    if update_data.get("featured"):
+        _clear_featured(db, keep_id=study.id)
     db.commit()
     db.refresh(study)
     return CaseStudyAdminResponse.from_orm_model(study)
