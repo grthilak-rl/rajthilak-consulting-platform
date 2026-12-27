@@ -213,6 +213,13 @@
 /* ============================================
    SIGN IN / REGISTER / DASHBOARD / LOGOUT
    ============================================ */
+/* Same spacing as .admin-topbar-actions. */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
 .nav-auth {
   display: flex;
   gap: var(--space-2);

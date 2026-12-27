@@ -76,24 +76,26 @@ export default function Navbar({ transparent = false }: NavbarProps) {
               </Link>
             </li>
           </ul>
-          {token ? (
-            <div className="nav-auth">
-              <Link to={dashboardPath} className="nav-signin">
-                Dashboard
-              </Link>
-              <LogoutButton />
-            </div>
-          ) : (
-            <div className="nav-auth">
-              <Link to="/admin/login" className="nav-signin">
-                Sign In
-              </Link>
-              <Link to="/register" className="nav-signin">
-                Register
-              </Link>
-            </div>
-          )}
-          <ThemeToggle theme={theme} onToggle={toggleTheme} />
+          <div className="nav-actions">
+            {token ? (
+              <div className="nav-auth">
+                <Link to={dashboardPath} className="nav-signin">
+                  Dashboard
+                </Link>
+                <LogoutButton />
+              </div>
+            ) : (
+              <div className="nav-auth">
+                <Link to="/admin/login" className="nav-signin">
+                  Sign In
+                </Link>
+                <Link to="/register" className="nav-signin">
+                  Register
+                </Link>
+              </div>
+            )}
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
+          </div>
           <button
             className="nav-hamburger"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
