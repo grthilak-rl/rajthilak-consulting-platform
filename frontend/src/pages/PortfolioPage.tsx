@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
 import { fetchCaseStudies, fetchSiteContent } from '../api/client';
@@ -24,6 +24,7 @@ export default function PortfolioPage() {
   const [selectedTech, setSelectedTech] = useState<string[]>([]);
   const [caseStudies, setCaseStudies] = useState<CaseStudy[]>([]);
   const [loading, setLoading] = useState(true);
+  const projectsRef = useRef<HTMLElement>(null);
   const [visibleElements, setVisibleElements] = useState<Set<number>>(new Set());
 
   const [heroOverline, setHeroOverline] = useState(PORTFOLIO_DEFAULTS.overline);
@@ -152,56 +153,49 @@ export default function PortfolioPage() {
       .map(([name, techs]) => ({ name, techs: Array.from(techs) }));
   }, [caseStudies]);
 
-  const featuredProject = caseStudies.find((p) => p.featured);
+  const featuredProject = filteredProjects.find((p) => p.featured);
   const regularProjects = filteredProjects.filter((p) => !p.featured);
+
+  // The projects are a screen below the filters, so bring them into view.
+  // Smooth or instant comes from the page's scroll-behavior.
+  const scrollToProjects = () => projectsRef.current?.scrollIntoView();
+
+  const selectIndustry = (industry: string) => {
+    setSelectedIndustry(industry);
+    scrollToProjects();
+  };
 
   const toggleTech = (tech: string) => {
     setSelectedTech((prev) =>
       prev.includes(tech) ? prev.filter((t) => t !== tech) : [...prev, tech]
     );
-  };
-
-  const getIconEmoji = (icon: string) => {
-    switch (icon) {
-      case 'activity':
-        return '📈';
-      case 'bar-chart':
-        return '📊';
-      case 'cloud':
-        return '☁️';
-      case 'microphone':
-        return '🎤';
-      default:
-        return '📁';
-    }
+    scrollToProjects();
   };
 
   return (
     <Layout>
-      <div className="section-group">
-        {/* Hero Section */}
-        <section className="portfolio-hero">
-          <div className="portfolio-hero-overline animate-in">{heroOverline}</div>
-          <h1 className="animate-in delay-1" dangerouslySetInnerHTML={{ __html: heroHeading }} />
-          <p className="portfolio-hero-subtitle animate-in delay-2">
-            {heroSubtitle}
-          </p>
+      {/* Hero Section */}
+      <section className="portfolio-hero">
+        <div className="portfolio-hero-overline animate-in">{heroOverline}</div>
+        <h1 className="animate-in delay-1" dangerouslySetInnerHTML={{ __html: heroHeading }} />
+        <p className="portfolio-hero-subtitle animate-in delay-2">
+          {heroSubtitle}
+        </p>
 
-          <div className="portfolio-hero-stats animate-in delay-3">
-            <div className="stat">
-              <div className="stat-number" ref={industryCount.ref}>{industryCount.count}+</div>
-              <div className="stat-label">Industries</div>
-            </div>
-            <div className="stat">
-              <div className="stat-number" ref={projectCount.ref}>{projectCount.count}+</div>
-              <div className="stat-label">Projects Delivered</div>
-            </div>
-            <div className="stat">
-              <div className="stat-number" ref={techCount.ref}>{techCount.count}+</div>
-              <div className="stat-label">Technologies</div>
-            </div>
+        <div className="portfolio-hero-stats animate-in delay-3">
+          <div className="stat">
+            <div className="stat-number" ref={industryCount.ref}>{industryCount.count}+</div>
+            <div className="stat-label">Industries</div>
           </div>
-        </section>
+          <div className="stat">
+            <div className="stat-number" ref={projectCount.ref}>{projectCount.count}+</div>
+            <div className="stat-label">Projects Delivered</div>
+          </div>
+          <div className="stat">
+            <div className="stat-number" ref={techCount.ref}>{techCount.count}+</div>
+            <div className="stat-label">Technologies</div>
+          </div>
+        </div>
 
         {/* Filter Bar */}
         <div className="filter-section animate-in delay-4">
@@ -211,7 +205,7 @@ export default function PortfolioPage() {
               <button
                 key={industry}
                 className={`filter-pill ${selectedIndustry === industry ? 'active' : ''}`}
-                onClick={() => setSelectedIndustry(industry)}
+                onClick={() => selectIndustry(industry)}
               >
                 {industry}
               </button>
@@ -233,31 +227,28 @@ export default function PortfolioPage() {
             )}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Featured Project */}
-      {loading && caseStudies.length === 0 ? (
-        <section className="featured-section">
-          <div className="section-reveal">
-            <div className="section-label">Featured Project</div>
-            <div className="featured-card" style={{ pointerEvents: 'none' }}>
-              <div className="featured-visual" style={{ background: 'var(--color-gray-100)' }}>
-                <Skeleton width={80} height={80} borderRadius={20} />
-                <Skeleton width={120} height={14} style={{ marginTop: 24 }} />
-              </div>
-              <div className="featured-content">
-                <Skeleton width={80} height={24} borderRadius="var(--radius-pill)" />
-                <Skeleton width="70%" height={28} style={{ marginTop: 20 }} />
-                <Skeleton width="40%" height={14} style={{ marginTop: 8 }} />
-                <Skeleton width="100%" height={14} style={{ marginTop: 20 }} />
-                <Skeleton width="100%" height={14} style={{ marginTop: 8 }} />
-                <Skeleton width="75%" height={14} style={{ marginTop: 8 }} />
-                <div style={{ display: 'flex', gap: 8, marginTop: 24 }}>
+      {/* Projects */}
+      <section ref={projectsRef} className="projects-section reveal" data-index={0}>
+        <div className={`section-reveal ${visibleElements.has(0) ? 'visible' : ''}`}>
+          {loading && caseStudies.length === 0 ? (
+            <div className="projects-grid">
+              <div className="section-label">Featured Project</div>
+              <div className="featured-card" style={{ pointerEvents: 'none' }}>
+                <div>
+                  <Skeleton width={80} height={24} borderRadius="var(--radius-pill)" />
+                  <Skeleton width="70%" height={24} style={{ marginTop: 12 }} />
+                  <Skeleton width="40%" height={14} style={{ marginTop: 8 }} />
+                  <Skeleton width="100%" height={14} style={{ marginTop: 16 }} />
+                  <Skeleton width="75%" height={14} style={{ marginTop: 8 }} />
+                </div>
+                <div className="featured-tech">
                   {[0, 1, 2, 3].map((i) => (
                     <Skeleton key={i} width={70} height={26} borderRadius="var(--radius-sm)" />
                   ))}
                 </div>
-                <div style={{ display: 'flex', gap: 32, marginTop: 32, paddingTop: 24, borderTop: '1px solid var(--color-border)' }}>
+                <div className="featured-metrics">
                   {[0, 1, 2].map((i) => (
                     <div key={i}>
                       <Skeleton width={60} height={24} />
@@ -266,96 +257,76 @@ export default function PortfolioPage() {
                   ))}
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-      ) : featuredProject ? (
-        <section className="featured-section reveal" data-index={0}>
-          <div className={`section-reveal ${visibleElements.has(0) ? 'visible' : ''}`}>
-            <div className="section-label">Featured Project</div>
-            <Link to={`/portfolio/${featuredProject.slug}`} className="featured-card">
-              <div className={`featured-visual visual-${featuredProject.visual.color}`}>
-                <div className="featured-icon">{getIconEmoji(featuredProject.visual.icon)}</div>
-                <div className="featured-visual-label">{featuredProject.slug} / v2.4</div>
+              <div className="projects-header">
+                <h2>All Projects</h2>
               </div>
-              <div className="featured-content">
-                <div className="featured-badge">
-                  ⭐ Featured
-                </div>
-                <h3 className="featured-title">{featuredProject.title}</h3>
-                <div className="featured-role">{featuredProject.role}</div>
-                <p className="featured-desc">{featuredProject.description}</p>
-                <div className="featured-tech">
-                  {featuredProject.technologies.map((tech) => (
-                    <span key={tech.name} className="tech-badge">{tech.name}</span>
-                  ))}
-                </div>
-                {featuredProject.metrics && (
-                  <div className="featured-metrics">
-                    {featuredProject.metrics.map((metric, i) => (
-                      <div key={i}>
-                        <div className="metric-value">{metric.value}</div>
-                        <div className="metric-label">{metric.label}</div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </Link>
-          </div>
-        </section>
-      ) : null}
-
-      {/* All Projects Grid */}
-      <section className="projects-section reveal" data-index={1}>
-        <div className={`section-reveal ${visibleElements.has(1) ? 'visible' : ''}`}>
-          <div className="projects-header">
-            <h2>All Projects</h2>
-            <span className="projects-count">{regularProjects.length} projects</span>
-          </div>
-
-          {loading && caseStudies.length === 0 ? (
-            <div className="projects-grid">
-              {[0, 1, 2, 3].map((i) => (
+              {[0, 1, 2].map((i) => (
                 <div key={i} className="project-card" style={{ pointerEvents: 'none' }}>
-                  <div className="project-card-visual" style={{ background: 'var(--color-gray-100)' }}>
-                    <Skeleton width={48} height={48} variant="circle" style={{ position: 'relative', zIndex: 1, margin: 'auto' }} />
-                  </div>
-                  <div className="project-card-body">
-                    <Skeleton width="55%" height={18} />
-                    <Skeleton width="35%" height={13} style={{ marginTop: 4 }} />
-                    <Skeleton width="100%" height={14} style={{ marginTop: 12 }} />
-                    <Skeleton width="100%" height={14} style={{ marginTop: 6 }} />
-                    <Skeleton width="70%" height={14} style={{ marginTop: 6 }} />
-                    <div style={{ display: 'flex', gap: 4, marginTop: 16 }}>
-                      {[0, 1, 2].map((j) => (
-                        <Skeleton key={j} width={60} height={22} borderRadius="var(--radius-sm)" />
-                      ))}
-                    </div>
+                  <Skeleton width={90} height={22} borderRadius="var(--radius-pill)" />
+                  <Skeleton width="55%" height={18} style={{ marginTop: 12 }} />
+                  <Skeleton width="35%" height={13} style={{ marginTop: 4 }} />
+                  <Skeleton width="100%" height={14} style={{ marginTop: 12 }} />
+                  <Skeleton width="100%" height={14} style={{ marginTop: 6 }} />
+                  <Skeleton width="70%" height={14} style={{ marginTop: 6 }} />
+                  <div style={{ display: 'flex', gap: 4, marginTop: 16 }}>
+                    {[0, 1, 2].map((j) => (
+                      <Skeleton key={j} width={60} height={22} borderRadius="var(--radius-sm)" />
+                    ))}
                   </div>
                 </div>
               ))}
             </div>
           ) : (
             <div className="projects-grid stagger-children">
-              {regularProjects.map((project) => (
-                <Link key={project.id} to={`/portfolio/${project.slug}`} className="project-card">
-                  <div className="project-card-visual">
-                    <div className={`visual-bg visual-${project.visual.color}`}>
-                      {getIconEmoji(project.visual.icon)}
+              {featuredProject && (
+                <>
+                  <div className="section-label">Featured Project</div>
+                  <Link to={`/portfolio/${featuredProject.slug}`} className="featured-card">
+                    <div>
+                      <div className="featured-badge">
+                        ⭐ Featured
+                      </div>
+                      <h3 className="featured-title">{featuredProject.title}</h3>
+                      <div className="featured-role">{featuredProject.role}</div>
+                      <p className="featured-desc">{featuredProject.description}</p>
                     </div>
-                    <div className="visual-pattern"></div>
-                    <span className="project-card-industry">{project.industry}</span>
-                  </div>
-                  <div className="project-card-body">
-                    <h3 className="project-card-title">{project.title}</h3>
-                    <div className="project-card-role">{project.role}</div>
-                    <p className="project-card-desc">{project.description}</p>
-                    <div className="project-card-footer">
-                      {project.technologies.map((tech) => (
+                    <div className="featured-tech">
+                      {featuredProject.technologies.map((tech) => (
                         <span key={tech.name} className="tech-badge">{tech.name}</span>
                       ))}
                     </div>
+                    {featuredProject.metrics && (
+                      <div className="featured-metrics">
+                        {featuredProject.metrics.map((metric, i) => (
+                          <div key={i}>
+                            <div className="metric-value">{metric.value}</div>
+                            <div className="metric-label">{metric.label}</div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </Link>
+                </>
+              )}
+
+              {/* Hidden when only the featured project matches. Kept when nothing
+                  matches, so the section isn't blank. */}
+              {(regularProjects.length > 0 || !featuredProject) && (
+                <div className="projects-header">
+                  <h2>All Projects</h2>
+                  <span className="projects-count">{regularProjects.length} projects</span>
+                </div>
+              )}
+              {regularProjects.map((project) => (
+                <Link key={project.id} to={`/portfolio/${project.slug}`} className="project-card">
+                  <span className="project-card-industry">{project.industry}</span>
+                  <h3 className="project-card-title">{project.title}</h3>
+                  <div className="project-card-role">{project.role}</div>
+                  <p className="project-card-desc">{project.description}</p>
+                  <div className="project-card-footer">
+                    {project.technologies.map((tech) => (
+                      <span key={tech.name} className="tech-badge">{tech.name}</span>
+                    ))}
                   </div>
                   <div className="project-card-arrow">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -370,15 +341,15 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      {/* Skills Overview */}
-      <section className="skills-section reveal" data-index={2}>
-        <div className={`section-reveal ${visibleElements.has(2) ? 'visible' : ''}`}>
+      {/* Skills Overview and CTA (Layout adds the footer to this section) */}
+      <section className="skills-section reveal" data-index={1}>
+        <div className={`section-reveal ${visibleElements.has(1) ? 'visible' : ''}`}>
           <div className="skills-card">
             <div className="skills-header">
               <h2>Technical Expertise</h2>
               <p>Technologies and tools I work with across the full stack</p>
             </div>
-            <div className="skills-grid stagger-children">
+            <div className="skills-rows stagger-children">
               {autoSkillGroups.map((group) => (
                 <div key={group.name} className="skill-group">
                   <h3>{group.name}</h3>
@@ -394,16 +365,13 @@ export default function PortfolioPage() {
               ))}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* CTA Section */}
-      <section className="cta-section reveal" data-index={3}>
-        <div className={`section-reveal ${visibleElements.has(3) ? 'visible' : ''}`}>
           <div className="cta-card">
             <div className="cta-content">
-              <h2>{ctaHeading}</h2>
-              <p>{ctaDesc}</p>
+              <div>
+                <h2>{ctaHeading}</h2>
+                <p>{ctaDesc}</p>
+              </div>
               <a href="/submit" className="cta-button">
                 {ctaButton}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

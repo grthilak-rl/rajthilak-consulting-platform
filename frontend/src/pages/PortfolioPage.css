@@ -2,7 +2,7 @@
    HERO SECTION
    ============================================ */
 .portfolio-hero {
-  padding: calc(72px + var(--space-20)) var(--space-8) var(--space-16);
+  padding: calc(72px + var(--space-20)) var(--space-8) var(--space-10);
   text-align: center;
   background: linear-gradient(180deg, var(--color-primary-50) 0%, var(--color-bg) 100%);
   position: relative;
@@ -98,7 +98,7 @@
 
 @media (max-width: 768px) {
   .portfolio-hero {
-    padding: calc(72px + var(--space-12)) var(--space-5) var(--space-12);
+    padding: calc(72px + var(--space-5)) var(--space-5) var(--space-4);
     text-align: left;
   }
 
@@ -110,11 +110,13 @@
   .portfolio-hero-subtitle {
     font-size: 1.0625rem;
     margin-left: 0;
+    margin-bottom: var(--space-5);
   }
 
   .portfolio-hero-stats {
     gap: var(--space-8);
     justify-content: flex-start;
+    margin-top: var(--space-5);
   }
 
   .stat-number {
@@ -126,11 +128,8 @@
    FILTER BAR
    ============================================ */
 .filter-section {
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: 0 var(--space-8);
-  margin-top: calc(-1 * var(--space-6));
-  margin-bottom: var(--space-10);
+  max-width: calc(var(--container-max) - 2 * var(--space-8));
+  margin: var(--space-10) auto 0;
   position: relative;
   z-index: 10;
 }
@@ -193,14 +192,21 @@
 
 @media (max-width: 768px) {
   .filter-section {
-    padding: 0 var(--space-5);
-    margin-top: 0;
-    margin-bottom: var(--space-8);
+    margin-top: var(--space-6);
+  }
+
+  /* Long industry names wrap instead of running off the screen. Scoped to
+     win over the admin dashboard's .filter-pill. */
+  .filter-section .filter-pill {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    white-space: normal;
+    text-align: left;
   }
 
   .filter-bar {
     padding: var(--space-3) var(--space-4);
-    gap: var(--space-2);
+    gap: 6px;
   }
 
   .filter-divider {
@@ -214,12 +220,24 @@
 }
 
 /* ============================================
-   FEATURED PROJECT
+   PROJECTS
    ============================================ */
-.featured-section {
+.projects-section {
   max-width: var(--container-max);
-  margin: 0 auto var(--space-16);
+  margin: 0 auto var(--space-20);
   padding: 0 var(--space-8);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.projects-grid > .section-label,
+.projects-grid > .featured-card,
+.projects-grid > .projects-header {
+  grid-column: 1 / -1;
 }
 
 .section-label {
@@ -228,17 +246,35 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--color-primary);
-  margin-bottom: var(--space-4);
 }
 
+.projects-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+}
+
+.projects-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.projects-count {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* Featured project: text beside tags, stats row underneath */
 .featured-card {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-5) var(--space-8);
+  padding: var(--space-6);
   background: var(--color-surface);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
-  overflow: hidden;
   box-shadow: var(--shadow-lg);
   transition: all 0.3s ease;
 }
@@ -246,73 +282,6 @@
 .featured-card:hover {
   box-shadow: var(--shadow-xl);
   transform: translateY(-2px);
-}
-
-.featured-visual {
-  background: linear-gradient(135deg, var(--color-gray-950) 0%, #1a1547 50%, var(--color-primary-dark) 100%);
-  padding: var(--space-12);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  min-height: 340px;
-}
-
-.featured-visual::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.06);
-}
-
-.featured-visual::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.04);
-}
-
-.featured-icon {
-  width: 80px;
-  height: 80px;
-  border-radius: 20px;
-  background: rgba(255,255,255,0.1);
-  backdrop-filter: blur(10px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  margin-bottom: var(--space-6);
-  border: 1px solid rgba(255,255,255,0.12);
-  position: relative;
-  z-index: 2;
-}
-
-.featured-visual-label {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: rgba(255,255,255,0.5);
-  position: relative;
-  z-index: 2;
-}
-
-.featured-content {
-  padding: var(--space-10) var(--space-10);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
 .featured-badge {
@@ -331,33 +300,36 @@
   margin-bottom: var(--space-5);
 }
 
+.featured-card .featured-badge {
+  margin-bottom: var(--space-3);
+}
+
 .featured-title {
-  font-size: 1.75rem;
+  font-size: 1.375rem;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.02em;
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-1);
 }
 
 .featured-role {
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--color-primary);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-3);
 }
 
 .featured-desc {
-  font-size: 1rem;
+  font-size: 0.9375rem;
   color: var(--color-text-secondary);
-  line-height: 1.7;
-  margin-bottom: var(--space-6);
+  line-height: 1.6;
 }
 
 .featured-tech {
   display: flex;
   flex-wrap: wrap;
+  align-content: center;
   gap: var(--space-2);
-  margin-bottom: var(--space-8);
 }
 
 .tech-badge {
@@ -381,9 +353,11 @@
 }
 
 .featured-metrics {
+  grid-column: 1 / -1;
   display: flex;
-  gap: var(--space-8);
-  padding-top: var(--space-6);
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-12);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--color-border);
 }
 
@@ -399,72 +373,14 @@
   margin-top: 2px;
 }
 
-@media (max-width: 768px) {
-  .featured-section {
-    padding: 0 var(--space-5);
-    margin-bottom: var(--space-12);
-  }
-
-  .featured-card {
-    grid-template-columns: 1fr;
-  }
-
-  .featured-visual {
-    min-height: 200px;
-    padding: var(--space-8);
-  }
-
-  .featured-content {
-    padding: var(--space-6);
-  }
-
-  .featured-title {
-    font-size: 1.375rem;
-  }
-
-  .featured-metrics {
-    gap: var(--space-6);
-  }
-}
-
-/* ============================================
-   PROJECT GRID
-   ============================================ */
-.projects-section {
-  max-width: var(--container-max);
-  margin: 0 auto var(--space-20);
-  padding: 0 var(--space-8);
-}
-
-.projects-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: var(--space-8);
-}
-
-.projects-header h2 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.projects-count {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-}
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-6);
-}
-
+/* Compact project cards */
 .project-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  overflow: hidden;
   transition: all 0.3s ease;
   cursor: pointer;
   position: relative;
@@ -476,48 +392,20 @@
   border-color: var(--color-primary-light);
 }
 
-.project-card-visual {
-  height: 180px;
-  position: relative;
-  overflow: hidden;
-}
-
-.project-card-visual .visual-bg {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.5rem;
-}
-
-.project-card-visual .visual-pattern {
-  position: absolute;
-  inset: 0;
-  opacity: 0.08;
-  background-image:
-    radial-gradient(circle at 20% 50%, rgba(255,255,255,0.8) 0%, transparent 50%),
-    radial-gradient(circle at 80% 50%, rgba(255,255,255,0.5) 0%, transparent 50%);
-}
-
 .project-card-industry {
-  position: absolute;
-  top: var(--space-3);
-  left: var(--space-3);
+  align-self: flex-start;
+  /* Leaves room for the arrow in the corner. */
+  max-width: calc(100% - 40px);
+  margin-bottom: var(--space-3);
   padding: 3px 10px;
   font-size: 0.6875rem;
   font-weight: 600;
+  line-height: 1.4;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  background: rgba(255,255,255,0.15);
-  backdrop-filter: blur(8px);
-  color: #fff;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(255,255,255,0.2);
-}
-
-.project-card-body {
-  padding: var(--space-5) var(--space-5) var(--space-6);
+  background: var(--color-primary-50);
+  color: var(--color-primary);
+  border-radius: 12px;
 }
 
 .project-card-title {
@@ -540,16 +428,13 @@
   color: var(--color-text-secondary);
   line-height: 1.6;
   margin-bottom: var(--space-4);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .project-card-footer {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
+  margin-top: auto;
 }
 
 .project-card-footer .tech-badge {
@@ -559,8 +444,8 @@
 
 .project-card-arrow {
   position: absolute;
-  bottom: var(--space-5);
-  right: var(--space-5);
+  top: var(--space-4);
+  right: var(--space-4);
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -569,7 +454,6 @@
   align-items: center;
   justify-content: center;
   color: var(--color-primary);
-  font-size: 0.875rem;
   opacity: 0;
   transform: translateX(-8px);
   transition: all 0.3s ease;
@@ -596,24 +480,36 @@
   background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
 }
 
+@media (max-width: 1023.98px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 768px) {
   .projects-section {
     padding: 0 var(--space-5);
     margin-bottom: var(--space-12);
   }
 
-  .projects-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
-  }
-
-  .project-card-visual {
-    height: 150px;
-  }
-
   .project-card-arrow {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .projects-grid,
+  .featured-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featured-card {
+    padding: var(--space-5);
+  }
+
+  .featured-metrics {
+    gap: var(--space-4) var(--space-6);
   }
 }
 
@@ -630,20 +526,20 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
-  padding: var(--space-10);
+  padding: var(--space-6) var(--space-8);
   box-shadow: var(--shadow-sm);
 }
 
 .skills-header {
   text-align: center;
-  margin-bottom: var(--space-10);
+  margin-bottom: var(--space-4);
 }
 
 .skills-header h2 {
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-1);
 }
 
 .skills-header p {
@@ -651,26 +547,29 @@
   font-size: 0.9375rem;
 }
 
-.skills-grid {
+/* One row per group: label on the left, tags wrapping in their own column */
+.skill-group {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-6);
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
 }
 
 .skill-group h3 {
   font-size: 0.75rem;
   font-weight: 600;
+  line-height: 1.5;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--color-text-muted);
-  margin-bottom: var(--space-3);
-  padding-bottom: var(--space-2);
-  border-bottom: 2px solid var(--color-border-light);
+  /* Lines the label up with the first row of tags. */
+  padding-top: 5px;
 }
 
 .skill-group-items {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
 
@@ -678,8 +577,10 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
+  padding: 3px 10px;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
@@ -705,36 +606,40 @@
   color: var(--color-primary);
 }
 
-@media (max-width: 1024px) {
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 @media (max-width: 768px) {
   .skills-section {
     padding: 0 var(--space-5);
   }
 
   .skills-card {
-    padding: var(--space-6);
+    padding: var(--space-5);
+  }
+}
+
+@media (max-width: 480px) {
+  .skill-group {
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: var(--space-3);
   }
 
-  .skills-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-5);
+  .skill-group h3 {
+    font-size: 0.6875rem;
+    letter-spacing: 0.02em;
+  }
+
+  .skill-item {
+    padding: 3px 8px;
+    gap: 6px;
+  }
+
+  .skill-name {
+    font-size: 0.75rem;
   }
 }
 
 /* ============================================
    CTA SECTION
    ============================================ */
-.cta-section {
-  max-width: var(--container-max);
-  margin: 0 auto var(--space-20);
-  padding: 0 var(--space-8);
-}
-
 .cta-card {
   background: linear-gradient(135deg, var(--color-gray-950) 0%, #1a1547 50%, var(--color-primary-dark) 100%);
   border-radius: var(--radius-xl);
@@ -821,16 +726,53 @@
 }
 
 @media (max-width: 768px) {
-  .cta-section {
-    padding: 0 var(--space-5);
-  }
-
   .cta-card {
     padding: var(--space-10) var(--space-6);
   }
 
   .cta-content h2 {
     font-size: 1.5rem;
+  }
+}
+
+/* Compact version under the skills card. Scoped because the About page also
+   uses the .cta-* classes. */
+.skills-section .cta-card {
+  margin-top: var(--space-5);
+  padding: var(--space-6) var(--space-8);
+  text-align: left;
+}
+
+.skills-section .cta-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5) var(--space-8);
+}
+
+.skills-section .cta-content h2 {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-1);
+}
+
+.skills-section .cta-content p {
+  max-width: 600px;
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.skills-section .cta-button {
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .skills-section .cta-card {
+    padding: var(--space-6);
+  }
+
+  .skills-section .cta-content {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
