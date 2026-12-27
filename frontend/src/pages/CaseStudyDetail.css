@@ -93,6 +93,11 @@
   align-items: center;
 }
 
+/* No uploaded images: just the text, at the same width as the sections below. */
+.detail-hero-text-only {
+  grid-template-columns: minmax(0, 720px);
+}
+
 .detail-industry-badge {
   display: inline-flex;
   padding: 4px 14px;
@@ -175,50 +180,19 @@
 }
 
 .detail-hero-visual {
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
-  min-height: 360px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
+  background: var(--color-surface);
   overflow: hidden;
 }
 
-.detail-hero-visual::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.06);
-}
-
-.detail-visual-icon {
-  width: 100px;
-  height: 100px;
-  border-radius: 24px;
-  background: rgba(255,255,255,0.1);
-  backdrop-filter: blur(10px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.5rem;
-  margin-bottom: var(--space-4);
-  border: 1px solid rgba(255,255,255,0.12);
-  position: relative;
-  z-index: 2;
-}
-
-.detail-visual-label {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  color: rgba(255,255,255,0.5);
-  position: relative;
-  z-index: 2;
+/* Whole image, never cropped. Tall ones are capped and centred. */
+.detail-hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
 }
 
 /* ============================================
@@ -624,7 +598,6 @@
   }
 
   .detail-hero-visual {
-    min-height: 240px;
     order: -1;
   }
 

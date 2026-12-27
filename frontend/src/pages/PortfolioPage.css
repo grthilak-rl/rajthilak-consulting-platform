@@ -409,8 +409,6 @@
 
 .project-card-industry {
   align-self: flex-start;
-  /* Leaves room for the arrow in the corner. */
-  max-width: calc(100% - 40px);
   margin-bottom: var(--space-3);
   padding: 3px 10px;
   font-size: 0.6875rem;
@@ -457,28 +455,6 @@
   padding: 3px 8px;
 }
 
-.project-card-arrow {
-  position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--color-primary-50);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-primary);
-  opacity: 0;
-  transform: translateX(-8px);
-  transition: all 0.3s ease;
-}
-
-.project-card:hover .project-card-arrow {
-  opacity: 1;
-  transform: translateX(0);
-}
-
 .visual-healthcare {
   background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
 }
@@ -505,11 +481,6 @@
   .projects-section {
     padding: var(--space-4) var(--space-5) 0;
     margin-bottom: var(--space-12);
-  }
-
-  .project-card-arrow {
-    opacity: 1;
-    transform: translateX(0);
   }
 }
 

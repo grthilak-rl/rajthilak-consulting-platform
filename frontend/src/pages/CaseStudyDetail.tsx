@@ -68,7 +68,7 @@ export default function CaseStudyDetail() {
 
         {/* Hero skeleton */}
         <section className="detail-hero">
-          <div className="detail-hero-inner">
+          <div className="detail-hero-inner detail-hero-text-only">
             <div className="detail-hero-text">
               <Skeleton width={100} height={26} borderRadius="var(--radius-pill)" />
               <Skeleton width="80%" height={40} style={{ marginTop: 20 }} />
@@ -82,7 +82,6 @@ export default function CaseStudyDetail() {
                 ))}
               </div>
             </div>
-            <Skeleton width="100%" height={360} variant="rounded" />
           </div>
         </section>
 
@@ -143,6 +142,8 @@ export default function CaseStudyDetail() {
     );
   }
 
+  const heroImage = caseStudy.gallery?.[0];
+
   return (
     <Layout sectionScroll={false}>
       {/* Breadcrumb */}
@@ -154,7 +155,7 @@ export default function CaseStudyDetail() {
 
       {/* Hero */}
       <section className="detail-hero">
-        <div className="detail-hero-inner">
+        <div className={`detail-hero-inner ${heroImage ? '' : 'detail-hero-text-only'}`}>
           <div className="detail-hero-text">
             <div className="detail-industry-badge">{caseStudy.industry}</div>
             <h1>{caseStudy.title}</h1>
@@ -177,10 +178,11 @@ export default function CaseStudyDetail() {
             </div>
           </div>
 
-          <div className={`detail-hero-visual visual-${caseStudy.visual.color}`}>
-            <div className="detail-visual-icon">{getIconEmoji(caseStudy.visual.icon)}</div>
-            <div className="detail-visual-label">{caseStudy.slug}</div>
-          </div>
+          {heroImage && (
+            <div className="detail-hero-visual">
+              <img src={heroImage.url} alt={heroImage.caption || `${caseStudy.title} preview`} />
+            </div>
+          )}
         </div>
       </section>
 
