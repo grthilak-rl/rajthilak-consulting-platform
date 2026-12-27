@@ -74,6 +74,7 @@ export interface CaseStudy {
   role: string;
   description: string;
   industry: string;
+  live_url?: string | null;
   technologies: TechnologyItem[];
   featured: boolean;
   metrics?: {
@@ -104,6 +105,7 @@ export interface CaseStudyFormData {
   role: string;
   description: string;
   industry: string;
+  live_url: string;
   technologies: TechnologyItem[];
   featured: boolean;
   metrics: { value: string; label: string }[];

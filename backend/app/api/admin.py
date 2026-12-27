@@ -290,6 +290,7 @@ def create_case_study(
         role=body.role,
         description=body.description,
         industry=body.industry,
+        live_url=body.live_url,
         technologies=[t.model_dump() for t in body.technologies],
         featured=body.featured,
         metrics=[m.model_dump() for m in body.metrics] if body.metrics else None,

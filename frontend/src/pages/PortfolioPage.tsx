@@ -19,6 +19,30 @@ const PORTFOLIO_DEFAULTS = {
 /** Order in which categories appear in the skills section */
 const CATEGORY_ORDER = ["Language", "Framework", "Infrastructure", "Data & Messaging", "AI & ML", "Tools"];
 
+/** Card title: the link covers the whole card, with the live-site icon above it. */
+function CardTitle({ project, className }: { project: CaseStudy; className: string }) {
+  return (
+    <h3 className={className}>
+      <Link to={`/portfolio/${project.slug}`} className="card-link">{project.title}</Link>
+      {project.live_url && (
+        <a
+          href={project.live_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="card-live-link"
+          aria-label={`Open ${project.title} live site in a new tab`}
+          title="View live project"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"/>
+            <polyline points="7 7 17 7 17 17"/>
+          </svg>
+        </a>
+      )}
+    </h3>
+  );
+}
+
 export default function PortfolioPage() {
   const [selectedIndustry, setSelectedIndustry] = useState('All Projects');
   const [selectedTech, setSelectedTech] = useState<string[]>([]);
@@ -295,12 +319,12 @@ export default function PortfolioPage() {
               {featuredProject && (
                 <>
                   <div className="section-label">Featured Project</div>
-                  <Link to={`/portfolio/${featuredProject.slug}`} className="featured-card">
+                  <div className="featured-card">
                     <div>
                       <div className="featured-badge">
                         ⭐ Featured
                       </div>
-                      <h3 className="featured-title">{featuredProject.title}</h3>
+                      <CardTitle project={featuredProject} className="featured-title" />
                       <div className="featured-role">{featuredProject.role}</div>
                       <p className="featured-desc">{featuredProject.description}</p>
                     </div>
@@ -319,7 +343,7 @@ export default function PortfolioPage() {
                         ))}
                       </div>
                     )}
-                  </Link>
+                  </div>
                 </>
               )}
 
@@ -329,9 +353,9 @@ export default function PortfolioPage() {
                 </div>
               )}
               {regularProjects.map((project) => (
-                <Link key={project.id} to={`/portfolio/${project.slug}`} className="project-card">
+                <div key={project.id} className="project-card">
                   <span className="project-card-industry">{project.industry}</span>
-                  <h3 className="project-card-title">{project.title}</h3>
+                  <CardTitle project={project} className="project-card-title" />
                   <div className="project-card-role">{project.role}</div>
                   <p className="project-card-desc">{project.description}</p>
                   <div className="project-card-footer">
@@ -345,7 +369,7 @@ export default function PortfolioPage() {
                       <polyline points="7 7 17 7 17 17"/>
                     </svg>
                   </div>
-                </Link>
+                </div>
               ))}
             </div>
           )}

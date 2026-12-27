@@ -140,6 +140,7 @@ describe("createCaseStudy", () => {
       role: "Dev",
       description: "Desc",
       industry: "Tech",
+      live_url: "",
       technologies: [{ name: "React", category: "Framework" }],
       featured: false,
       metrics: [],

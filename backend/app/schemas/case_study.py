@@ -1,8 +1,23 @@
 from datetime import datetime
-from typing import Optional
+from typing import Annotated, Optional
+from urllib.parse import urlsplit
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import AfterValidator, BaseModel
+
+
+def _clean_live_url(value: Optional[str]) -> Optional[str]:
+    """Blank becomes None. Only http(s) links, since this is used as an href."""
+    value = (value or "").strip()
+    if not value:
+        return None
+    parts = urlsplit(value)
+    if parts.scheme not in ("http", "https") or not parts.netloc:
+        raise ValueError("Live URL must start with http:// or https://")
+    return value
+
+
+LiveUrl = Annotated[Optional[str], AfterValidator(_clean_live_url)]
 
 
 class TechnologyItem(BaseModel):
@@ -33,6 +48,7 @@ class CaseStudyResponse(BaseModel):
     role: str
     description: str
     industry: str
+    live_url: Optional[str] = None
     technologies: list[TechnologyItem]
     featured: bool
     metrics: Optional[list[MetricItem]] = None
@@ -59,6 +75,7 @@ class CaseStudyResponse(BaseModel):
             role=obj.role,
             description=obj.description,
             industry=obj.industry,
+            live_url=obj.live_url,
             technologies=obj.technologies or [],
             featured=obj.featured,
             metrics=obj.metrics,
@@ -83,6 +100,7 @@ class CaseStudyAdminResponse(BaseModel):
     role: str
     description: str
     industry: str
+    live_url: Optional[str] = None
     technologies: list[TechnologyItem]
     featured: bool
     metrics: Optional[list[MetricItem]] = None
@@ -111,6 +129,7 @@ class CaseStudyAdminResponse(BaseModel):
             role=obj.role,
             description=obj.description,
             industry=obj.industry,
+            live_url=obj.live_url,
             technologies=obj.technologies or [],
             featured=obj.featured,
             metrics=obj.metrics,
@@ -136,6 +155,7 @@ class CaseStudyCreate(BaseModel):
     role: str
     description: str
     industry: str
+    live_url: LiveUrl = None
     technologies: list[TechnologyItem] = []
     featured: bool = False
     metrics: Optional[list[MetricItem]] = None
@@ -159,6 +179,7 @@ class CaseStudyUpdate(BaseModel):
     role: Optional[str] = None
     description: Optional[str] = None
     industry: Optional[str] = None
+    live_url: LiveUrl = None
     technologies: Optional[list[TechnologyItem]] = None
     featured: Optional[bool] = None
     metrics: Optional[list[MetricItem]] = None

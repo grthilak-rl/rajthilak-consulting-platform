@@ -15,6 +15,7 @@ class CaseStudy(Base):
     role = Column(String, nullable=False)
     description = Column(Text, nullable=False)
     industry = Column(String, nullable=False)
+    live_url = Column(String, nullable=True)
     technologies = Column(JSON, nullable=False, default=list)
     featured = Column(Boolean, default=False, nullable=False)
     metrics = Column(JSON, nullable=True)  # [{"value": "60%", "label": "Faster"}]

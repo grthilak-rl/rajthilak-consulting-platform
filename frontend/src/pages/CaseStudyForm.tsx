@@ -31,6 +31,7 @@ const EMPTY_FORM: CaseStudyFormData = {
   role: "",
   description: "",
   industry: "",
+  live_url: "",
   technologies: [],
   featured: false,
   metrics: [],
@@ -79,6 +80,7 @@ export default function CaseStudyForm() {
           role: cs.role,
           description: cs.description,
           industry: cs.industry,
+          live_url: cs.live_url || "",
           technologies: cs.technologies,
           featured: cs.featured,
           metrics: cs.metrics || [],
@@ -193,6 +195,7 @@ export default function CaseStudyForm() {
     const payload = {
       ...formData,
       metrics: formData.metrics.length > 0 ? formData.metrics : [],
+      live_url: formData.live_url.trim() || null,
       problem: formData.problem || null,
       solution: formData.solution || null,
       role_description: formData.role_description || null,
@@ -316,6 +319,19 @@ export default function CaseStudyForm() {
                   placeholder="Fintech"
                   required
                 />
+              </div>
+              <div className="cs-form-field full-width">
+                <label htmlFor="live_url">Live URL</label>
+                <input
+                  id="live_url"
+                  type="url"
+                  pattern="https?://.+"
+                  title="Must start with http:// or https://"
+                  value={formData.live_url}
+                  onChange={(e) => handleChange("live_url", e.target.value)}
+                  placeholder="https://example.com"
+                />
+                <span className="field-hint">Public link to the live project (optional)</span>
               </div>
               <div className="cs-form-field full-width">
                 <label htmlFor="description">Description</label>
