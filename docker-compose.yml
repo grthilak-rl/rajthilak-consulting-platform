@@ -19,8 +19,8 @@ services:
   backend:
     build: ./backend
     restart: unless-stopped
-    expose:
-      - "8000"
+    ports:
+      - "8000:8000"
     volumes:
       - uploads:/app/uploads
     environment:
