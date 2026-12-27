@@ -1,0 +1,20 @@
+.logo {
+  display: inline-flex;
+  color: #121822;
+  --logo-accent: #4444dc;
+  --logo-muted: #5a6170;
+}
+
+/* Dark theme, and the transparent navbar over the dark home hero. */
+html.dark .logo,
+.nav.transparent .logo {
+  color: #fff;
+  --logo-accent: #7584f2;
+  --logo-muted: #a3a9b8;
+}
+
+.logo svg {
+  display: block;
+  height: 100%;
+  width: auto;
+}

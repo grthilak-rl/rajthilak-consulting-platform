@@ -178,58 +178,60 @@ export default function PortfolioPage() {
 
   return (
     <Layout>
-      {/* Hero Section */}
-      <section className="portfolio-hero">
-        <div className="portfolio-hero-overline animate-in">{heroOverline}</div>
-        <h1 className="animate-in delay-1" dangerouslySetInnerHTML={{ __html: heroHeading }} />
-        <p className="portfolio-hero-subtitle animate-in delay-2">
-          {heroSubtitle}
-        </p>
+      <div className="section-group">
+        {/* Hero Section */}
+        <section className="portfolio-hero">
+          <div className="portfolio-hero-overline animate-in">{heroOverline}</div>
+          <h1 className="animate-in delay-1" dangerouslySetInnerHTML={{ __html: heroHeading }} />
+          <p className="portfolio-hero-subtitle animate-in delay-2">
+            {heroSubtitle}
+          </p>
 
-        <div className="portfolio-hero-stats animate-in delay-3">
-          <div className="stat">
-            <div className="stat-number" ref={industryCount.ref}>{industryCount.count}+</div>
-            <div className="stat-label">Industries</div>
+          <div className="portfolio-hero-stats animate-in delay-3">
+            <div className="stat">
+              <div className="stat-number" ref={industryCount.ref}>{industryCount.count}+</div>
+              <div className="stat-label">Industries</div>
+            </div>
+            <div className="stat">
+              <div className="stat-number" ref={projectCount.ref}>{projectCount.count}+</div>
+              <div className="stat-label">Projects Delivered</div>
+            </div>
+            <div className="stat">
+              <div className="stat-number" ref={techCount.ref}>{techCount.count}+</div>
+              <div className="stat-label">Technologies</div>
+            </div>
           </div>
-          <div className="stat">
-            <div className="stat-number" ref={projectCount.ref}>{projectCount.count}+</div>
-            <div className="stat-label">Projects Delivered</div>
-          </div>
-          <div className="stat">
-            <div className="stat-number" ref={techCount.ref}>{techCount.count}+</div>
-            <div className="stat-label">Technologies</div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Filter Bar */}
-      <div className="filter-section animate-in delay-4">
-        <div className="filter-bar">
-          <span className="filter-label">Filter by</span>
-          {industries.map((industry) => (
-            <button
-              key={industry}
-              className={`filter-pill ${selectedIndustry === industry ? 'active' : ''}`}
-              onClick={() => setSelectedIndustry(industry)}
-            >
-              {industry}
-            </button>
-          ))}
-          {techFilters.length > 0 && (
-            <>
-              <div className="filter-divider"></div>
-              <span className="filter-label">Tech</span>
-              {techFilters.map((tech) => (
-                <button
-                  key={tech}
-                  className={`filter-pill ${selectedTech.includes(tech) ? 'active' : ''}`}
-                  onClick={() => toggleTech(tech)}
-                >
-                  {tech}
-                </button>
-              ))}
-            </>
-          )}
+        {/* Filter Bar */}
+        <div className="filter-section animate-in delay-4">
+          <div className="filter-bar">
+            <span className="filter-label">Filter by</span>
+            {industries.map((industry) => (
+              <button
+                key={industry}
+                className={`filter-pill ${selectedIndustry === industry ? 'active' : ''}`}
+                onClick={() => setSelectedIndustry(industry)}
+              >
+                {industry}
+              </button>
+            ))}
+            {techFilters.length > 0 && (
+              <>
+                <div className="filter-divider"></div>
+                <span className="filter-label">Tech</span>
+                {techFilters.map((tech) => (
+                  <button
+                    key={tech}
+                    className={`filter-pill ${selectedTech.includes(tech) ? 'active' : ''}`}
+                    onClick={() => toggleTech(tech)}
+                  >
+                    {tech}
+                  </button>
+                ))}
+              </>
+            )}
+          </div>
         </div>
       </div>
 

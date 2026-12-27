@@ -1,0 +1,101 @@
+/* ============================================
+   FULL-PAGE SCROLL SECTIONS (public pages)
+
+   useSectionScroll puts .section-scroll on <html> while a public page is
+   mounted. Each direct child of .page-transition is one full-screen stop.
+   Wrap elements in .section-group to make them share a stop.
+   ============================================ */
+html.section-scroll {
+  --nav-height: 72px;
+  scroll-snap-type: y mandatory;
+}
+
+html.section-scroll .page-transition > * {
+  min-height: 100dvh;
+  margin-block: 0;
+  scroll-snap-align: start;
+  /* Centre content shorter than the screen; "safe" keeps the top reachable
+     when it is taller. */
+  align-content: safe center;
+}
+
+/* The default page transition slides by 8px, and the browser would snap to
+   that offset. Fade only. */
+@keyframes sectionPageEnter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+html.section-scroll .page-transition {
+  animation-name: sectionPageEnter;
+}
+
+/* Keep content clear of the fixed navbar. Opening sections already do this. */
+html.section-scroll .page-transition > :not(:first-child):not(.section-last),
+html.section-scroll .page-transition > .section-last:not(:first-child) > section {
+  padding-top: calc(var(--nav-height) + var(--space-6));
+  padding-bottom: var(--space-12);
+}
+
+html.section-scroll .page-transition > .home-hero,
+html.section-scroll .section-last > .success-page,
+html.section-scroll .section-last > .notfound {
+  align-items: safe center;
+}
+
+html.section-scroll .section-last > .success-page,
+html.section-scroll .section-last > .notfound {
+  padding-top: calc(var(--nav-height) + var(--space-6));
+}
+
+html.section-scroll .section-last > .detail-error,
+html.section-scroll .section-last > .svc-detail-error {
+  justify-content: safe center;
+}
+
+.section-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.section-group > * {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.section-group > section {
+  flex-grow: 1;
+  align-content: safe center;
+}
+
+/* The last section fills the screen down to the footer (see Layout). */
+html.section-scroll .section-last > :not(.footer) {
+  flex-grow: 1;
+  min-height: 0;
+  margin-block: 0;
+}
+
+/* Very short screens: the section stays one screen tall and scrolls inside. */
+@media (max-height: 599.98px) {
+  html.section-scroll .page-transition > * {
+    height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  /* This glow hangs below the hero and would add empty scroll space. */
+  html.section-scroll .home-hero-glow-2 {
+    bottom: 0;
+    max-height: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.section-scroll {
+    scroll-behavior: auto;
+  }
+
+  html.section-scroll .page-transition {
+    animation: none;
+  }
+}

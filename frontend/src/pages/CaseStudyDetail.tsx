@@ -59,32 +59,34 @@ export default function CaseStudyDetail() {
   if (loading) {
     return (
       <Layout>
-        {/* Breadcrumb skeleton */}
-        <div className="detail-breadcrumb">
-          <Skeleton width={60} height={13} style={{ display: 'inline-block' }} />
-          <span className="breadcrumb-sep">/</span>
-          <Skeleton width={120} height={13} style={{ display: 'inline-block' }} />
-        </div>
-
-        {/* Hero skeleton */}
-        <section className="detail-hero">
-          <div className="detail-hero-inner">
-            <div className="detail-hero-text">
-              <Skeleton width={100} height={26} borderRadius="var(--radius-pill)" />
-              <Skeleton width="80%" height={40} style={{ marginTop: 20 }} />
-              <Skeleton width="35%" height={17} style={{ marginTop: 12 }} />
-              <Skeleton width="100%" height={14} style={{ marginTop: 20 }} />
-              <Skeleton width="100%" height={14} style={{ marginTop: 8 }} />
-              <Skeleton width="70%" height={14} style={{ marginTop: 8 }} />
-              <div style={{ display: 'flex', gap: 8, marginTop: 32 }}>
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <Skeleton key={i} width={80} height={30} borderRadius="var(--radius-sm)" />
-                ))}
-              </div>
-            </div>
-            <Skeleton width="100%" height={360} variant="rounded" />
+        <div className="section-group">
+          {/* Breadcrumb skeleton */}
+          <div className="detail-breadcrumb">
+            <Skeleton width={60} height={13} style={{ display: 'inline-block' }} />
+            <span className="breadcrumb-sep">/</span>
+            <Skeleton width={120} height={13} style={{ display: 'inline-block' }} />
           </div>
-        </section>
+
+          {/* Hero skeleton */}
+          <section className="detail-hero">
+            <div className="detail-hero-inner">
+              <div className="detail-hero-text">
+                <Skeleton width={100} height={26} borderRadius="var(--radius-pill)" />
+                <Skeleton width="80%" height={40} style={{ marginTop: 20 }} />
+                <Skeleton width="35%" height={17} style={{ marginTop: 12 }} />
+                <Skeleton width="100%" height={14} style={{ marginTop: 20 }} />
+                <Skeleton width="100%" height={14} style={{ marginTop: 8 }} />
+                <Skeleton width="70%" height={14} style={{ marginTop: 8 }} />
+                <div style={{ display: 'flex', gap: 8, marginTop: 32 }}>
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <Skeleton key={i} width={80} height={30} borderRadius="var(--radius-sm)" />
+                  ))}
+                </div>
+              </div>
+              <Skeleton width="100%" height={360} variant="rounded" />
+            </div>
+          </section>
+        </div>
 
         {/* Metrics skeleton */}
         <section className="detail-metrics">
@@ -145,35 +147,37 @@ export default function CaseStudyDetail() {
 
   return (
     <Layout>
-      {/* Breadcrumb */}
-      <div className="detail-breadcrumb">
-        <Link to="/portfolio">Portfolio</Link>
-        <span className="breadcrumb-sep">/</span>
-        <span>{caseStudy.title}</span>
-      </div>
+      <div className="section-group">
+        {/* Breadcrumb */}
+        <div className="detail-breadcrumb">
+          <Link to="/portfolio">Portfolio</Link>
+          <span className="breadcrumb-sep">/</span>
+          <span>{caseStudy.title}</span>
+        </div>
 
-      {/* Hero */}
-      <section className="detail-hero">
-        <div className="detail-hero-inner">
-          <div className="detail-hero-text">
-            <div className="detail-industry-badge">{caseStudy.industry}</div>
-            <h1>{caseStudy.title}</h1>
-            <div className="detail-role">{caseStudy.role}</div>
-            <p className="detail-description">{caseStudy.description}</p>
+        {/* Hero */}
+        <section className="detail-hero">
+          <div className="detail-hero-inner">
+            <div className="detail-hero-text">
+              <div className="detail-industry-badge">{caseStudy.industry}</div>
+              <h1>{caseStudy.title}</h1>
+              <div className="detail-role">{caseStudy.role}</div>
+              <p className="detail-description">{caseStudy.description}</p>
 
-            <div className="detail-tech-list">
-              {caseStudy.technologies.map((tech) => (
-                <span key={tech.name} className="tech-badge">{tech.name}</span>
-              ))}
+              <div className="detail-tech-list">
+                {caseStudy.technologies.map((tech) => (
+                  <span key={tech.name} className="tech-badge">{tech.name}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className={`detail-hero-visual visual-${caseStudy.visual.color}`}>
+              <div className="detail-visual-icon">{getIconEmoji(caseStudy.visual.icon)}</div>
+              <div className="detail-visual-label">{caseStudy.slug}</div>
             </div>
           </div>
-
-          <div className={`detail-hero-visual visual-${caseStudy.visual.color}`}>
-            <div className="detail-visual-icon">{getIconEmoji(caseStudy.visual.icon)}</div>
-            <div className="detail-visual-label">{caseStudy.slug}</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {/* Gallery */}
       {caseStudy.gallery && caseStudy.gallery.length > 0 && (

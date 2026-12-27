@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { register, setToken } from "../api/client";
+import Logo from "../components/Logo";
 import "./Register.css";
 
 export default function Register() {
@@ -40,7 +41,7 @@ export default function Register() {
   return (
     <div className="register">
       <div className="register-card">
-        <Link to="/" className="auth-brand">raj<span>thilak</span></Link>
+        <Link to="/" className="auth-brand"><Logo variant="stacked" /></Link>
         <div className="register-header">
           <h1>Create Account</h1>
           <p>Sign up for a client account to track your projects</p>

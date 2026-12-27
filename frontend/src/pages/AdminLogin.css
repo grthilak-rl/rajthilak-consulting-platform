@@ -18,18 +18,13 @@
 }
 
 .auth-brand {
-  display: block;
-  text-align: center;
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--color-text);
-  text-decoration: none;
-  letter-spacing: -0.02em;
+  display: flex;
+  justify-content: center;
   margin-bottom: var(--space-6);
 }
 
-.auth-brand span {
-  color: var(--color-primary);
+.auth-brand .logo {
+  height: 120px;
 }
 
 .auth-brand:hover {

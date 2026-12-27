@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { getToken, getRole } from '../api/client';
+import Logo from './Logo';
 import useTheme from '../hooks/useTheme';
 import './Navbar.css';
 
@@ -44,7 +45,8 @@ export default function Navbar({ transparent = false }: NavbarProps) {
       <nav className={navClass}>
         <div className="nav-inner">
           <Link to="/" className="nav-logo">
-            raj<span>thilak</span>
+            <Logo variant="horizontal" className="nav-logo-full" />
+            <Logo variant="mark" className="nav-logo-compact" />
           </Link>
           <ul className="nav-links">
             <li>

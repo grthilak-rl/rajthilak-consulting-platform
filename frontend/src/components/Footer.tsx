@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Logo from './Logo';
 import './Footer.css';
 
 export default function Footer() {
@@ -6,7 +7,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          raj<span>thilak</span>
+          <Logo variant="mark" />
         </div>
         <ul className="footer-links">
           <li><Link to="/">Home</Link></li>

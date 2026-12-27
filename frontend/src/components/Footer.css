@@ -13,13 +13,11 @@
 }
 
 .footer-brand {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-text);
+  display: flex;
 }
 
-.footer-brand span {
-  color: var(--color-primary);
+.footer-brand .logo {
+  height: 22px;
 }
 
 .footer-links {

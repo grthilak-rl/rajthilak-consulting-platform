@@ -69,31 +69,33 @@ export default function ServiceDetail() {
   if (loading) {
     return (
       <Layout>
-        {/* Breadcrumb skeleton */}
-        <div className="svc-breadcrumb">
-          <Skeleton width={40} height={13} style={{ display: 'inline-block' }} />
-          <span className="breadcrumb-sep">/</span>
-          <Skeleton width={60} height={13} style={{ display: 'inline-block' }} />
-          <span className="breadcrumb-sep">/</span>
-          <Skeleton width={120} height={13} style={{ display: 'inline-block' }} />
-        </div>
-
-        {/* Hero skeleton (centered layout) */}
-        <section className="svc-detail-hero">
-          <div className="svc-detail-hero-inner">
-            <Skeleton width={72} height={72} variant="rounded" style={{ margin: '0 auto 24px' }} />
-            <Skeleton width="50%" height={36} style={{ margin: '0 auto' }} />
-            <Skeleton width="80%" height={16} style={{ margin: '20px auto 0' }} />
-            <Skeleton width="80%" height={16} style={{ margin: '8px auto 0' }} />
-            <Skeleton width="60%" height={16} style={{ margin: '8px auto 0' }} />
-            <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginTop: 32 }}>
-              {[0, 1, 2].map((i) => (
-                <Skeleton key={i} width={100} height={36} borderRadius="var(--radius-pill)" />
-              ))}
-            </div>
-            <Skeleton width={160} height={48} borderRadius="var(--radius-md)" style={{ margin: '40px auto 0' }} />
+        <div className="section-group">
+          {/* Breadcrumb skeleton */}
+          <div className="svc-breadcrumb">
+            <Skeleton width={40} height={13} style={{ display: 'inline-block' }} />
+            <span className="breadcrumb-sep">/</span>
+            <Skeleton width={60} height={13} style={{ display: 'inline-block' }} />
+            <span className="breadcrumb-sep">/</span>
+            <Skeleton width={120} height={13} style={{ display: 'inline-block' }} />
           </div>
-        </section>
+
+          {/* Hero skeleton (centered layout) */}
+          <section className="svc-detail-hero">
+            <div className="svc-detail-hero-inner">
+              <Skeleton width={72} height={72} variant="rounded" style={{ margin: '0 auto 24px' }} />
+              <Skeleton width="50%" height={36} style={{ margin: '0 auto' }} />
+              <Skeleton width="80%" height={16} style={{ margin: '20px auto 0' }} />
+              <Skeleton width="80%" height={16} style={{ margin: '8px auto 0' }} />
+              <Skeleton width="60%" height={16} style={{ margin: '8px auto 0' }} />
+              <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginTop: 32 }}>
+                {[0, 1, 2].map((i) => (
+                  <Skeleton key={i} width={100} height={36} borderRadius="var(--radius-pill)" />
+                ))}
+              </div>
+              <Skeleton width={160} height={48} borderRadius="var(--radius-md)" style={{ margin: '40px auto 0' }} />
+            </div>
+          </section>
+        </div>
 
         {/* Other services skeleton */}
         <section className="svc-other">
@@ -141,37 +143,39 @@ export default function ServiceDetail() {
 
   return (
     <Layout>
-      {/* Breadcrumb */}
-      <div className="svc-breadcrumb">
-        <Link to="/">Home</Link>
-        <span className="breadcrumb-sep">/</span>
-        <span>Services</span>
-        <span className="breadcrumb-sep">/</span>
-        <span>{service.title}</span>
-      </div>
-
-      {/* Hero */}
-      <section className="svc-detail-hero">
-        <div className="svc-detail-hero-inner">
-          <div className="svc-detail-icon-wrapper">
-            {getServiceIcon(service.icon)}
-          </div>
-          <h1>{service.title}</h1>
-          <p className="svc-detail-desc">{service.description}</p>
-          <div className="svc-detail-tags">
-            {service.tags.map((tag) => (
-              <span key={tag} className="svc-tag">{tag}</span>
-            ))}
-          </div>
-          <Link to="/submit" className="svc-detail-cta">
-            Get Started
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"/>
-              <polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </Link>
+      <div className="section-group">
+        {/* Breadcrumb */}
+        <div className="svc-breadcrumb">
+          <Link to="/">Home</Link>
+          <span className="breadcrumb-sep">/</span>
+          <span>Services</span>
+          <span className="breadcrumb-sep">/</span>
+          <span>{service.title}</span>
         </div>
-      </section>
+
+        {/* Hero */}
+        <section className="svc-detail-hero">
+          <div className="svc-detail-hero-inner">
+            <div className="svc-detail-icon-wrapper">
+              {getServiceIcon(service.icon)}
+            </div>
+            <h1>{service.title}</h1>
+            <p className="svc-detail-desc">{service.description}</p>
+            <div className="svc-detail-tags">
+              {service.tags.map((tag) => (
+                <span key={tag} className="svc-tag">{tag}</span>
+              ))}
+            </div>
+            <Link to="/submit" className="svc-detail-cta">
+              Get Started
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </Link>
+          </div>
+        </section>
+      </div>
 
       {/* Other Services */}
       {otherServices.length > 0 && (

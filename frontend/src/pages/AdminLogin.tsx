@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { login, setToken } from "../api/client";
+import Logo from "../components/Logo";
 import "./AdminLogin.css";
 
 export default function AdminLogin() {
@@ -35,7 +36,7 @@ export default function AdminLogin() {
   return (
     <div className="admin-login">
       <div className="admin-login-card">
-        <Link to="/" className="auth-brand">raj<span>thilak</span></Link>
+        <Link to="/" className="auth-brand"><Logo variant="stacked" /></Link>
         <div className="admin-login-header">
           <h1>Sign In</h1>
           <p>Sign in to your account</p>
