@@ -282,11 +282,6 @@ export default function PortfolioPage() {
                   <Skeleton width="100%" height={14} style={{ marginTop: 16 }} />
                   <Skeleton width="75%" height={14} style={{ marginTop: 8 }} />
                 </div>
-                <div className="featured-tech">
-                  {[0, 1, 2, 3].map((i) => (
-                    <Skeleton key={i} width={70} height={26} borderRadius="var(--radius-sm)" />
-                  ))}
-                </div>
                 <div className="featured-metrics">
                   {[0, 1, 2].map((i) => (
                     <div key={i}>
@@ -295,11 +290,16 @@ export default function PortfolioPage() {
                     </div>
                   ))}
                 </div>
+                <div className="featured-tech">
+                  {[0, 1, 2, 3].map((i) => (
+                    <Skeleton key={i} width={70} height={26} borderRadius="var(--radius-sm)" />
+                  ))}
+                </div>
               </div>
               <div className="projects-header">
                 <h2>All Projects</h2>
               </div>
-              {[0, 1, 2].map((i) => (
+              {[0, 1, 2, 3].map((i) => (
                 <div key={i} className="project-card" style={{ pointerEvents: 'none' }}>
                   <Skeleton width={90} height={22} borderRadius="var(--radius-pill)" />
                   <Skeleton width="55%" height={18} style={{ marginTop: 12 }} />
@@ -329,9 +329,6 @@ export default function PortfolioPage() {
                       <div className="featured-role">{featuredProject.role}</div>
                       <p className="featured-desc">{featuredProject.description}</p>
                     </div>
-                    <div className="featured-tech">
-                      <TechTags technologies={featuredProject.technologies} />
-                    </div>
                     {featuredProject.metrics && (
                       <div className="featured-metrics">
                         {featuredProject.metrics.map((metric, i) => (
@@ -342,6 +339,9 @@ export default function PortfolioPage() {
                         ))}
                       </div>
                     )}
+                    <div className="featured-tech">
+                      <TechTags technologies={featuredProject.technologies} />
+                    </div>
                   </div>
                 </>
               )}
