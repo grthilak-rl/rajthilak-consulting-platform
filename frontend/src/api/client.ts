@@ -1,4 +1,4 @@
-import type { LoginResponse, Note, Requirement, RequirementStatusResponse, CaseStudy, CaseStudyFormData, Service, Testimonial, SiteContent, SiteContentFormData, UserRole, UserInfo, ClientTestimonialPayload, InviteInfo } from "../types";
+import type { LoginResponse, Note, Requirement, RequirementStatusResponse, CaseStudy, CaseStudyFormData, Service, Testimonial, AdminTestimonial, SiteContent, SiteContentFormData, UserRole, UserInfo, ClientTestimonialPayload, InviteInfo } from "../types";
 
 const API_BASE = "/api";
 
@@ -189,9 +189,59 @@ export async function fetchService(slug: string): Promise<Service> {
   return handleResponse<Service>(res);
 }
 
-export async function fetchTestimonials(): Promise<Testimonial[]> {
-  const res = await safeFetch(`${API_BASE}/public/testimonials`);
+export async function fetchTestimonials(projectId?: string): Promise<Testimonial[]> {
+  const query = projectId ? `?project_id=${encodeURIComponent(projectId)}` : "";
+  const res = await safeFetch(`${API_BASE}/testimonials/approved${query}`);
   return handleResponse<Testimonial[]>(res);
+}
+
+// Testimonial invite links
+/** Resolves if the link can be used. Fails with 404 (invalid) or 409 (already used). */
+export async function checkTestimonialInvite(token: string): Promise<void> {
+  const res = await safeFetch(`${API_BASE}/testimonials/submit/${encodeURIComponent(token)}`);
+  if (!res.ok) await handleResponse(res);
+}
+
+export async function submitTestimonial(token: string, data: FormData): Promise<void> {
+  const res = await safeFetch(`${API_BASE}/testimonials/submit/${encodeURIComponent(token)}`, {
+    method: "POST",
+    body: data,
+  });
+  if (!res.ok) await handleResponse(res);
+}
+
+// Admin: Testimonials
+export async function fetchTestimonialsAdmin(): Promise<AdminTestimonial[]> {
+  const res = await safeFetch(`${API_BASE}/admin/testimonials`, { headers: authHeaders() });
+  return handleResponse<AdminTestimonial[]>(res);
+}
+
+export async function createTestimonialInvite(): Promise<AdminTestimonial> {
+  const res = await safeFetch(`${API_BASE}/admin/testimonials/invite`, {
+    method: "POST",
+    headers: authHeaders(),
+  });
+  return handleResponse<AdminTestimonial>(res);
+}
+
+export async function updateTestimonial(
+  id: string,
+  changes: { status?: "approved" | "rejected"; project_id?: string | null },
+): Promise<AdminTestimonial> {
+  const res = await safeFetch(`${API_BASE}/admin/testimonials/${id}`, {
+    method: "PATCH",
+    headers: authHeaders(),
+    body: JSON.stringify(changes),
+  });
+  return handleResponse<AdminTestimonial>(res);
+}
+
+export async function deleteTestimonial(id: string): Promise<void> {
+  const res = await safeFetch(`${API_BASE}/admin/testimonials/${id}`, {
+    method: "DELETE",
+    headers: authHeaders(),
+  });
+  if (!res.ok) await handleResponse(res);
 }
 
 export async function fetchSiteContent(key?: string): Promise<SiteContent[]> {
@@ -325,13 +375,13 @@ export async function fetchMyNotes(id: string): Promise<Note[]> {
 export async function submitClientTestimonial(
   requirementId: string,
   payload: ClientTestimonialPayload,
-): Promise<Testimonial> {
+): Promise<void> {
   const res = await safeFetch(`${API_BASE}/client/requirements/${requirementId}/testimonial`, {
     method: "POST",
     headers: authHeaders(),
     body: JSON.stringify(payload),
   });
-  return handleResponse<Testimonial>(res);
+  if (!res.ok) await handleResponse(res);
 }
 
 // Admin: User Management

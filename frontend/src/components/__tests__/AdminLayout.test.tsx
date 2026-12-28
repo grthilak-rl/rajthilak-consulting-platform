@@ -29,6 +29,7 @@ describe("AdminLayout", () => {
       ["Dashboard", "/admin/dashboard"],
       ["Manage Portfolio", "/admin/portfolio"],
       ["Manage Site", "/admin/site"],
+      ["Manage Testimonials", "/admin/testimonials"],
       ["Manage Users", "/admin/users"],
     ]);
     expect(screen.getByText("Page content")).toBeInTheDocument();
@@ -45,6 +46,7 @@ describe("AdminLayout", () => {
     ["/admin/requirements/1", "Dashboard"],
     ["/admin/portfolio/new", "Manage Portfolio"],
     ["/admin/site", "Manage Site"],
+    ["/admin/testimonials", "Manage Testimonials"],
     ["/admin/users", "Manage Users"],
   ])("highlights the right tab at %s", (path, label) => {
     renderAt(path);

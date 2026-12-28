@@ -13,7 +13,6 @@ from app.models.user import UserRole
 from app.models.requirement import Requirement, RequirementType, RequirementStatus
 from app.models.case_study import CaseStudy
 from app.models.service import Service
-from app.models.testimonial import Testimonial
 from app.models.site_content import SiteContent
 
 MAX_RETRIES = 10
@@ -47,7 +46,6 @@ def init_db():
     seed_requirements()
     seed_case_studies()
     seed_services()
-    seed_testimonials()
     seed_site_content()
 
 
@@ -304,51 +302,6 @@ def seed_services():
         db.add_all(services)
         db.commit()
         print(f"Seeded {len(services)} services.")
-    finally:
-        db.close()
-
-
-def seed_testimonials():
-    db = SessionLocal()
-    try:
-        count = db.query(Testimonial).count()
-        if count > 0:
-            print(f"Testimonials already seeded ({count} found). Skipping.")
-            return
-
-        testimonials = [
-            Testimonial(
-                author_name="Alice Johnson",
-                author_role="VP Engineering",
-                author_company="TechCorp",
-                author_initials="AJ",
-                content="Raj took our fragmented on-premise systems and designed a clean migration path to AWS. His architecture decisions saved us months of rework. Truly an engineer who thinks in systems.",
-                rating=5,
-                featured=True,
-            ),
-            Testimonial(
-                author_name="Bob Martinez",
-                author_role="CTO",
-                author_company="StartupXYZ",
-                author_initials="BM",
-                content="We needed someone who could both architect the system and write production code. Raj delivered our MVP two weeks ahead of schedule and the codebase was impeccable. Highly recommend.",
-                rating=5,
-                featured=True,
-            ),
-            Testimonial(
-                author_name="Sarah Kim",
-                author_role="Head of Product",
-                author_company="Ruth Labs",
-                author_initials="SK",
-                content="The AI assistant Raj built for our support team cut response times by 60% and handles 85% of incoming queries autonomously. The ROI was evident within the first month of deployment.",
-                rating=5,
-                featured=True,
-            ),
-        ]
-
-        db.add_all(testimonials)
-        db.commit()
-        print(f"Seeded {len(testimonials)} testimonials.")
     finally:
         db.close()
 

@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Layout from '../components/Layout';
-import { fetchCaseStudy, fetchCaseStudies } from '../api/client';
-import type { CaseStudy } from '../types';
+import { fetchCaseStudy, fetchCaseStudies, fetchTestimonials } from '../api/client';
+import type { CaseStudy, Testimonial } from '../types';
 import Skeleton from '../components/Skeleton';
 import TechTags from '../components/TechTags';
+import Testimonials from '../components/Testimonials';
 import './CaseStudyDetail.css';
 
 /** Wrap plain-text architecture content in <pre> if it isn't already HTML-wrapped */
@@ -33,6 +34,7 @@ export default function CaseStudyDetail() {
   const { slug } = useParams<{ slug: string }>();
   const [caseStudy, setCaseStudy] = useState<CaseStudy | null>(null);
   const [relatedStudies, setRelatedStudies] = useState<CaseStudy[]>([]);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
@@ -56,6 +58,17 @@ export default function CaseStudyDetail() {
     }
     loadData();
   }, [slug]);
+
+  const projectId = caseStudy?.id;
+  useEffect(() => {
+    if (!projectId) return;
+    let cancelled = false;
+    setTestimonials([]);
+    fetchTestimonials(projectId)
+      .then((items) => { if (!cancelled) setTestimonials(items); })
+      .catch(() => {}); // The page works without them.
+    return () => { cancelled = true; };
+  }, [projectId]);
 
   if (loading) {
     return (
@@ -301,6 +314,17 @@ export default function CaseStudyDetail() {
             <div className="detail-section-label">Impact</div>
             <h2>Why This Mattered</h2>
             <div className="detail-prose" dangerouslySetInnerHTML={{ __html: caseStudy.impact }} />
+          </div>
+        </section>
+      )}
+
+      {/* Testimonials for this project */}
+      {testimonials.length > 0 && (
+        <section className="detail-content-section">
+          <div className="detail-content-inner detail-content-wide">
+            <div className="detail-section-label">Testimonials</div>
+            <h2>What the Client Says</h2>
+            <Testimonials items={testimonials} showProject={false} />
           </div>
         </section>
       )}

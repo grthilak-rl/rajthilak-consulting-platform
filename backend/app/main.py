@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
-from app.api import public, auth, admin, client as client_api, users
+from app.api import public, auth, admin, client as client_api, testimonials, users
 from app.core.config import CORS_ORIGINS, UPLOAD_DIR
 from app.core.limiter import limiter
 from app.scripts.init_db import init_db
@@ -53,6 +53,14 @@ app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
 app.include_router(admin.router, prefix="/api/admin", tags=["admin"])
 app.include_router(client_api.router, prefix="/api/client", tags=["client"])
 app.include_router(users.router, prefix="/api/admin/users", tags=["users"])
+app.include_router(
+    testimonials.router, prefix="/api/testimonials", tags=["testimonials"]
+)
+app.include_router(
+    testimonials.admin_router,
+    prefix="/api/admin/testimonials",
+    tags=["testimonials"],
+)
 
 
 try:

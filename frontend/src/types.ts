@@ -135,17 +135,35 @@ export interface Service {
   updated_at?: string;
 }
 
+export type TestimonialStatus = "pending" | "approved" | "rejected";
+
+/** An approved testimonial, as shown on the public site. */
 export interface Testimonial {
   id: string;
-  author_name: string;
-  author_role: string;
-  author_company: string;
-  author_initials: string;
-  content: string;
-  rating: number;
-  featured: boolean;
-  created_at?: string;
-  updated_at?: string;
+  name: string;
+  role: string;
+  company: string;
+  photo: string | null;
+  testimonial_text: string;
+  project: { title: string; slug: string } | null;
+  created_at: string;
+}
+
+/** An unused invite link has a token but no name, role, company or text. */
+export interface AdminTestimonial {
+  id: string;
+  name: string | null;
+  role: string | null;
+  company: string | null;
+  photo: string | null;
+  testimonial_text: string | null;
+  linkedin_url: string | null;
+  rating: number | null;
+  project_id: string | null;
+  status: TestimonialStatus;
+  token: string | null;
+  verified: boolean;
+  created_at: string;
 }
 
 export interface SiteContent {

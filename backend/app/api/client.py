@@ -11,7 +11,10 @@ from app.models.testimonial import Testimonial
 from app.models.user import User
 from app.schemas.note import NoteResponse
 from app.schemas.requirement import RequirementResponse
-from app.schemas.testimonial import ClientTestimonialCreate, TestimonialResponse
+from app.schemas.testimonial import (
+    ClientTestimonialCreate,
+    ClientTestimonialResponse,
+)
 
 router = APIRouter()
 
@@ -98,7 +101,7 @@ def list_my_notes(
 
 @router.post(
     "/requirements/{requirement_id}/testimonial",
-    response_model=TestimonialResponse,
+    response_model=ClientTestimonialResponse,
     status_code=status.HTTP_201_CREATED,
 )
 def submit_testimonial(
@@ -129,18 +132,12 @@ def submit_testimonial(
             detail="Project must be completed to submit feedback",
         )
 
-    name_parts = requirement.name.strip().split()
-    initials = "".join(p[0].upper() for p in name_parts[:2]) if name_parts else "??"
-
     testimonial = Testimonial(
-        author_name=requirement.name,
-        author_role=body.author_role or "Client",
-        author_company=requirement.company or "Independent",
-        author_initials=initials,
-        content=body.content,
+        name=requirement.name,
+        role=body.author_role or "Client",
+        company=requirement.company or "Independent",
+        testimonial_text=body.content,
         rating=body.rating,
-        is_active=False,
-        featured=False,
     )
     db.add(testimonial)
     db.commit()

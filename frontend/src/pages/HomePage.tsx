@@ -4,6 +4,7 @@ import Layout from '../components/Layout';
 import { fetchCaseStudies, fetchTestimonials, fetchSiteContent } from '../api/client';
 import type { CaseStudy, Testimonial } from '../types';
 import Skeleton from '../components/Skeleton';
+import Testimonials from '../components/Testimonials';
 import './HomePage.css';
 
 // Icon mapping helper
@@ -367,107 +368,18 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="testimonials reveal" data-index={2}>
-        <div className={`testimonials-inner ${visibleElements.has(2) ? 'visible' : ''}`}>
-          <div className="section-header">
-            <div className="section-overline">Testimonials</div>
-            <h2 className="section-title">What Clients Say</h2>
-            <p className="section-subtitle">Feedback from engineering leaders and founders I have worked with.</p>
+      {testimonials.length > 0 && (
+        <section className="testimonials reveal" data-index={2}>
+          <div className={`testimonials-inner ${visibleElements.has(2) ? 'visible' : ''}`}>
+            <div className="section-header">
+              <div className="section-overline">Testimonials</div>
+              <h2 className="section-title">What Clients Say</h2>
+              <p className="section-subtitle">Feedback from engineering leaders and founders I have worked with.</p>
+            </div>
+            <Testimonials items={testimonials} />
           </div>
-
-          {loading && testimonials.length === 0 ? (
-            <div className="testimonials-grid">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="testimonial-card" style={{ pointerEvents: 'none' }}>
-                  <div style={{ display: 'flex', gap: 2, marginBottom: 16 }}>
-                    {[0, 1, 2, 3, 4].map((s) => (
-                      <Skeleton key={s} width={14} height={14} />
-                    ))}
-                  </div>
-                  <Skeleton width="100%" height={14} />
-                  <Skeleton width="100%" height={14} style={{ marginTop: 8 }} />
-                  <Skeleton width="100%" height={14} style={{ marginTop: 8 }} />
-                  <Skeleton width="60%" height={14} style={{ marginTop: 8 }} />
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 24, paddingTop: 16, borderTop: '1px solid var(--color-border)' }}>
-                    <Skeleton width={40} height={40} variant="circle" />
-                    <div>
-                      <Skeleton width={100} height={14} />
-                      <Skeleton width={140} height={12} style={{ marginTop: 4 }} />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="testimonials-grid stagger-children">
-              {testimonials.length > 0 ? (
-                testimonials.slice(0, 3).map((testimonial) => (
-                  <div key={testimonial.id} className="testimonial-card">
-                    <div className="testimonial-stars">
-                      {Array.from({ length: testimonial.rating }).map((_, i) => (
-                        <span key={i} className="star">★</span>
-                      ))}
-                    </div>
-                    <p className="testimonial-quote">"{testimonial.content}"</p>
-                    <div className="testimonial-author">
-                      <div className="testimonial-avatar">{testimonial.author_initials}</div>
-                      <div>
-                        <div className="testimonial-name">{testimonial.author_name}</div>
-                        <div className="testimonial-role">{testimonial.author_role}, {testimonial.author_company}</div>
-                      </div>
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <>
-                  {/* Fallback hardcoded testimonials if API fails */}
-                  <div className="testimonial-card">
-                    <div className="testimonial-stars">
-                      <span className="star">★</span><span className="star">★</span><span className="star">★</span><span className="star">★</span><span className="star">★</span>
-                    </div>
-                    <p className="testimonial-quote">"Raj took our fragmented on-premise systems and designed a clean migration path to AWS. His architecture decisions saved us months of rework. Truly an engineer who thinks in systems."</p>
-                    <div className="testimonial-author">
-                      <div className="testimonial-avatar">AJ</div>
-                      <div>
-                        <div className="testimonial-name">Alice Johnson</div>
-                        <div className="testimonial-role">VP Engineering, TechCorp</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="testimonial-card">
-                    <div className="testimonial-stars">
-                      <span className="star">★</span><span className="star">★</span><span className="star">★</span><span className="star">★</span><span className="star">★</span>
-                    </div>
-                    <p className="testimonial-quote">"We needed someone who could both architect the system and write production code. Raj delivered our MVP two weeks ahead of schedule and the codebase was impeccable. Highly recommend."</p>
-                    <div className="testimonial-author">
-                      <div className="testimonial-avatar">BM</div>
-                      <div>
-                        <div className="testimonial-name">Bob Martinez</div>
-                        <div className="testimonial-role">CTO, StartupXYZ</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="testimonial-card">
-                    <div className="testimonial-stars">
-                      <span className="star">★</span><span className="star">★</span><span className="star">★</span><span className="star">★</span><span className="star">★</span>
-                    </div>
-                    <p className="testimonial-quote">"The AI assistant Raj built for our support team cut response times by 60% and handles 85% of incoming queries autonomously. The ROI was evident within the first month of deployment."</p>
-                    <div className="testimonial-author">
-                      <div className="testimonial-avatar">SK</div>
-                      <div>
-                        <div className="testimonial-name">Sarah Kim</div>
-                        <div className="testimonial-role">Head of Product, Ruth Labs</div>
-                      </div>
-                    </div>
-                  </div>
-                </>
-              )}
-            </div>
-          )}
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Bottom CTA */}
       <section className="bottom-cta reveal" data-index={3}>

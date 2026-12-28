@@ -17,6 +17,8 @@ import Register from "./pages/Register";
 import ClientPortal from "./pages/ClientPortal";
 import ClientRequirementDetail from "./pages/ClientRequirementDetail";
 import UserManagement from "./pages/UserManagement";
+import TestimonialSubmit from "./pages/TestimonialSubmit";
+import TestimonialManagement from "./pages/TestimonialManagement";
 import AdminLayout from "./components/AdminLayout";
 import ProtectedRoute from "./ProtectedRoute";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -31,6 +33,7 @@ export default function App() {
       <Route path="/services/:slug" element={<ServiceDetail />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/submit" element={<ContactPage />} />
+      <Route path="/testimonial/submit/:token" element={<TestimonialSubmit />} />
 
       {/* Auth */}
       <Route path="/admin/login" element={<AdminLogin />} />
@@ -43,6 +46,7 @@ export default function App() {
         <Route path="/admin/dashboard" element={<ProtectedRoute allowedRoles={["admin"]}><AdminDashboard /></ProtectedRoute>} />
         <Route path="/admin/requirements/:id" element={<ProtectedRoute allowedRoles={["admin"]}><RequirementDetail /></ProtectedRoute>} />
         <Route path="/admin/users" element={<ProtectedRoute allowedRoles={["admin"]}><UserManagement /></ProtectedRoute>} />
+        <Route path="/admin/testimonials" element={<ProtectedRoute allowedRoles={["admin"]}><TestimonialManagement /></ProtectedRoute>} />
 
         {/* Admin + Editor */}
         <Route path="/admin/portfolio" element={<ProtectedRoute allowedRoles={["admin", "editor"]}><PortfolioManagement /></ProtectedRoute>} />

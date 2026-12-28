@@ -60,10 +60,10 @@ async def test_client_submit_testimonial_on_completed(client, client_headers, db
     )
     assert res.status_code == 201
     data = res.json()
-    assert data["content"] == "Great work!"
+    assert data["testimonial_text"] == "Great work!"
     assert data["rating"] == 5
-    assert data["author_name"] == "Client User"
-    assert data["author_company"] == "TestCorp"
+    assert data["name"] == "Client User"
+    assert data["company"] == "TestCorp"
 
 
 @pytest.mark.anyio

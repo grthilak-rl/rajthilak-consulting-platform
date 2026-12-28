@@ -3,7 +3,7 @@ from app.models.requirement import Requirement, RequirementType, RequirementStat
 from app.models.note import Note
 from app.models.case_study import CaseStudy
 from app.models.service import Service
-from app.models.testimonial import Testimonial
+from app.models.testimonial import Testimonial, TestimonialStatus
 from app.models.site_content import SiteContent
 
 __all__ = [
@@ -16,5 +16,6 @@ __all__ = [
     "CaseStudy",
     "Service",
     "Testimonial",
+    "TestimonialStatus",
     "SiteContent",
 ]

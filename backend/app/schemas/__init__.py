@@ -7,7 +7,7 @@ from app.schemas.requirement import (
 from app.schemas.note import NoteCreate
 from app.schemas.case_study import CaseStudyResponse
 from app.schemas.service import ServiceResponse
-from app.schemas.testimonial import TestimonialResponse
+from app.schemas.testimonial import TestimonialAdminResponse, TestimonialPublicResponse
 from app.schemas.site_content import SiteContentResponse
 
 __all__ = [
@@ -18,6 +18,7 @@ __all__ = [
     "NoteCreate",
     "CaseStudyResponse",
     "ServiceResponse",
-    "TestimonialResponse",
+    "TestimonialAdminResponse",
+    "TestimonialPublicResponse",
     "SiteContentResponse",
 ]

@@ -41,6 +41,13 @@ const TABS: AdminTab[] = [
     icon: "M12.7 3.3a1 1 0 011.4 1.4l-8 8a1 1 0 01-.5.3l-2.5.6.6-2.5a1 1 0 01.3-.5l8-8z",
   },
   {
+    label: "Manage Testimonials",
+    to: "/admin/testimonials",
+    paths: ["/admin/testimonials"],
+    roles: ["admin"],
+    icon: "M2 3h12v8H7l-3 3v-3H2z",
+  },
+  {
     label: "Manage Users",
     to: "/admin/users",
     paths: ["/admin/users"],

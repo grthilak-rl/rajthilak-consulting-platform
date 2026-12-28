@@ -1,0 +1,180 @@
+.testimonial-mgmt .btn-new-cs:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.tm-action-error {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-md);
+  background: var(--color-error-50);
+  color: var(--color-error);
+  font-size: 0.875rem;
+}
+
+.tm-invites {
+  margin-bottom: var(--space-6);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.tm-invites h2 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.tm-invites p {
+  margin-bottom: var(--space-3);
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+.tm-invites ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.tm-invite {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tm-invite input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.tm-invite-date {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.tm-person {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.tm-linkedin {
+  font-size: 0.75rem;
+  color: var(--color-primary);
+}
+
+.tm-linkedin:hover {
+  text-decoration: underline;
+}
+
+.testimonial-mgmt .tm-excerpt {
+  max-width: 300px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.tm-excerpt .tm-more {
+  display: block;
+}
+
+.tm-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-success);
+  white-space: nowrap;
+}
+
+.testimonial-mgmt .status-badge.status-pending {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--color-accent);
+}
+
+.testimonial-mgmt .status-badge.status-approved {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--color-success);
+}
+
+.tm-project-select {
+  width: 150px;
+  max-width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+}
+
+.tm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.tm-action {
+  padding: 5px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.tm-action:hover:not(:disabled) {
+  background: var(--color-gray-50);
+}
+
+.tm-action:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.tm-action-primary {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.tm-action-danger:hover:not(:disabled) {
+  border-color: var(--color-error);
+  background: var(--color-error-50);
+  color: var(--color-error);
+}
+
+@media (max-width: 640px) {
+  .tm-invite {
+    flex-wrap: wrap;
+  }
+
+  .tm-invite input {
+    flex-basis: 100%;
+  }
+
+  .tm-invite-date {
+    margin-right: auto;
+  }
+}

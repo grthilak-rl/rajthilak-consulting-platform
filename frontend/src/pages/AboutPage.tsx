@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import Layout from '../components/Layout';
 import { fetchTestimonials, fetchSiteContent, fetchCaseStudies } from '../api/client';
 import type { Testimonial, SiteContent, CaseStudy } from '../types';
-import Skeleton from '../components/Skeleton';
+import Testimonials from '../components/Testimonials';
 import useCountUp from '../hooks/useCountUp';
 import './AboutPage.css';
 
@@ -73,7 +73,6 @@ const TECH_STACK_DEFAULTS: TechStackData = {
 export default function AboutPage() {
   const [visibleElements, setVisibleElements] = useState<Set<number>>(new Set());
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
-  const [loading, setLoading] = useState(true);
   const [heroContent, setHeroContent] = useState<SiteContent | null>(null);
   const [storyHtml, setStoryHtml] = useState(STORY_DEFAULT);
   const [whyPlatformHtml, setWhyPlatformHtml] = useState(WHY_PLATFORM_DEFAULT);
@@ -122,89 +121,48 @@ export default function AboutPage() {
 
   useEffect(() => {
     async function loadData() {
-      try {
-        setLoading(true);
-        const [testimonialsData, siteContentData, caseStudiesData] = await Promise.allSettled([
-          fetchTestimonials(),
-          fetchSiteContent(),
-          fetchCaseStudies(),
-        ]);
+      const [testimonialsData, siteContentData, caseStudiesData] = await Promise.allSettled([
+        fetchTestimonials(),
+        fetchSiteContent(),
+        fetchCaseStudies(),
+      ]);
 
-        if (testimonialsData.status === "fulfilled") {
-          setTestimonials(testimonialsData.value);
-        } else {
-          // Fallback mock data if API fails
-          setTestimonials([
-            {
-              id: '1',
-              author_name: 'Alice Johnson',
-              author_role: 'VP Engineering',
-              author_company: 'TechCorp',
-              author_initials: 'AJ',
-              content: 'Raj took our fragmented on-premise systems and designed a clean migration path to AWS. His architecture decisions saved us months of rework. Truly an engineer who thinks in systems.',
-              rating: 5,
-              featured: true
-            },
-            {
-              id: '2',
-              author_name: 'Bob Martinez',
-              author_role: 'CTO',
-              author_company: 'StartupXYZ',
-              author_initials: 'BM',
-              content: 'We needed someone who could both architect the system and write production code. Raj delivered our MVP two weeks ahead of schedule and the codebase was impeccable. Highly recommend.',
-              rating: 5,
-              featured: true
-            },
-            {
-              id: '3',
-              author_name: 'Sarah Kim',
-              author_role: 'Head of Product',
-              author_company: 'Ruth Labs',
-              author_initials: 'SK',
-              content: 'The AI assistant Raj built for our support team cut response times by 60% and handles 85% of incoming queries autonomously. The ROI was evident within the first month of deployment.',
-              rating: 5,
-              featured: true
-            }
-          ]);
+      if (testimonialsData.status === "fulfilled") setTestimonials(testimonialsData.value);
+
+      if (siteContentData.status === "fulfilled") {
+        const items = siteContentData.value;
+        const hero = items.find((i) => i.key === "about_hero");
+        const story = items.find((i) => i.key === "about_story");
+        const whyPlatform = items.find((i) => i.key === "about_why_platform");
+        const philItem = items.find((i) => i.key === "about_philosophy");
+        if (hero) setHeroContent(hero);
+        if (story) setStoryHtml(story.content);
+        if (whyPlatform) setWhyPlatformHtml(whyPlatform.content);
+        if (philItem) {
+          const pm = philItem.metadata as Record<string, unknown> | undefined;
+          setPhilosophy({
+            overline: (pm?.overline as string) || PHILOSOPHY_DEFAULTS.overline,
+            heading: (pm?.heading as string) || PHILOSOPHY_DEFAULTS.heading,
+            subtitle: philItem.content || PHILOSOPHY_DEFAULTS.subtitle,
+            cards: (pm?.cards as typeof PHILOSOPHY_DEFAULTS.cards) || PHILOSOPHY_DEFAULTS.cards,
+          });
         }
-
-        if (siteContentData.status === "fulfilled") {
-          const items = siteContentData.value;
-          const hero = items.find((i) => i.key === "about_hero");
-          const story = items.find((i) => i.key === "about_story");
-          const whyPlatform = items.find((i) => i.key === "about_why_platform");
-          const philItem = items.find((i) => i.key === "about_philosophy");
-          if (hero) setHeroContent(hero);
-          if (story) setStoryHtml(story.content);
-          if (whyPlatform) setWhyPlatformHtml(whyPlatform.content);
-          if (philItem) {
-            const pm = philItem.metadata as Record<string, unknown> | undefined;
-            setPhilosophy({
-              overline: (pm?.overline as string) || PHILOSOPHY_DEFAULTS.overline,
-              heading: (pm?.heading as string) || PHILOSOPHY_DEFAULTS.heading,
-              subtitle: philItem.content || PHILOSOPHY_DEFAULTS.subtitle,
-              cards: (pm?.cards as typeof PHILOSOPHY_DEFAULTS.cards) || PHILOSOPHY_DEFAULTS.cards,
+        const techItem = items.find((i) => i.key === "about_tech_stack");
+        if (techItem) {
+          const tm = techItem.metadata as Record<string, unknown> | undefined;
+          if (tm?.categories) {
+            setTechStack({
+              overline: (tm.overline as string) || TECH_STACK_DEFAULTS.overline,
+              heading: (tm.heading as string) || TECH_STACK_DEFAULTS.heading,
+              subtitle: techItem.content || TECH_STACK_DEFAULTS.subtitle,
+              categories: (tm.categories as TechCategory[]) || TECH_STACK_DEFAULTS.categories,
             });
           }
-          const techItem = items.find((i) => i.key === "about_tech_stack");
-          if (techItem) {
-            const tm = techItem.metadata as Record<string, unknown> | undefined;
-            if (tm?.categories) {
-              setTechStack({
-                overline: (tm.overline as string) || TECH_STACK_DEFAULTS.overline,
-                heading: (tm.heading as string) || TECH_STACK_DEFAULTS.heading,
-                subtitle: techItem.content || TECH_STACK_DEFAULTS.subtitle,
-                categories: (tm.categories as TechCategory[]) || TECH_STACK_DEFAULTS.categories,
-              });
-            }
-          }
         }
+      }
 
-        if (caseStudiesData.status === "fulfilled") {
-          setCaseStudies(caseStudiesData.value);
-        }
-      } finally {
-        setLoading(false);
+      if (caseStudiesData.status === "fulfilled") {
+        setCaseStudies(caseStudiesData.value);
       }
     }
     loadData();
@@ -369,60 +327,19 @@ export default function AboutPage() {
       </section>
 
       {/* Testimonials */}
-      <section className="testimonials reveal" data-index={4}>
-        <div className={`testimonials-inner ${visibleElements.has(4) ? 'visible' : ''}`}>
-          <div className="testimonials-header">
-            <div className="overline">Testimonials</div>
-            <h2>What People Say</h2>
-            <p>Feedback from clients and colleagues I have worked with over the years.</p>
-          </div>
+      {testimonials.length > 0 && (
+        <section className="testimonials reveal" data-index={4}>
+          <div className={`testimonials-inner ${visibleElements.has(4) ? 'visible' : ''}`}>
+            <div className="testimonials-header">
+              <div className="overline">Testimonials</div>
+              <h2>What People Say</h2>
+              <p>Feedback from clients and colleagues I have worked with over the years.</p>
+            </div>
 
-          {loading && testimonials.length === 0 ? (
-            <div className="testimonials-grid">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="testimonial-card" style={{ pointerEvents: 'none' }}>
-                  <div style={{ display: 'flex', gap: 2, marginBottom: 16 }}>
-                    {[0, 1, 2, 3, 4].map((s) => (
-                      <Skeleton key={s} width={14} height={14} />
-                    ))}
-                  </div>
-                  <Skeleton width="100%" height={14} />
-                  <Skeleton width="100%" height={14} style={{ marginTop: 8 }} />
-                  <Skeleton width="100%" height={14} style={{ marginTop: 8 }} />
-                  <Skeleton width="60%" height={14} style={{ marginTop: 8 }} />
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 24, paddingTop: 16, borderTop: '1px solid var(--color-border)' }}>
-                    <Skeleton width={40} height={40} variant="circle" />
-                    <div>
-                      <Skeleton width={100} height={14} />
-                      <Skeleton width={140} height={12} style={{ marginTop: 4 }} />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="testimonials-grid stagger-children">
-              {testimonials.slice(0, 3).map((testimonial) => (
-                <div key={testimonial.id} className="testimonial-card">
-                  <div className="testimonial-stars">
-                    {Array.from({ length: testimonial.rating }).map((_, i) => (
-                      <span key={i} className="star">★</span>
-                    ))}
-                  </div>
-                  <p className="testimonial-quote">"{testimonial.content}"</p>
-                  <div className="testimonial-author">
-                    <div className="testimonial-avatar">{testimonial.author_initials}</div>
-                    <div>
-                      <div className="testimonial-name">{testimonial.author_name}</div>
-                      <div className="testimonial-role">{testimonial.author_role}, {testimonial.author_company}</div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+            <Testimonials items={testimonials.slice(0, 3)} />
+          </div>
+        </section>
+      )}
 
       {/* CTA Section */}
       <section className="about-cta reveal" data-index={5}>

@@ -1,0 +1,56 @@
+.testimonial-submit-card {
+  max-width: 560px;
+}
+
+.testimonial-submit-loading {
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.testimonial-submit-message {
+  margin-bottom: 0;
+}
+
+.testimonial-submit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--space-4);
+}
+
+.testimonial-submit-card textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.testimonial-submit-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.testimonial-submit-photo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.875rem;
+}
+
+.testimonial-submit-photo input {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--color-text-secondary);
+}
+
+.testimonial-submit-photo img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@media (max-width: 480px) {
+  .testimonial-submit-grid {
+    grid-template-columns: 1fr;
+  }
+}
