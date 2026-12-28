@@ -157,7 +157,7 @@
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 999;
+  z-index: 1001; /* above .nav, so its logo and icons don't show over the panel */
 }
 
 .mobile-menu-backdrop {
@@ -298,8 +298,8 @@ html.dark .nav.scrolled {
   box-shadow: 0 1px 3px rgba(0,0,0,0.3);
 }
 
-/* The full logo crowds the links below this width. */
-@media (max-width: 1000px) {
+/* The full logo crowds the links in this range. Below it the links are in the menu. */
+@media (min-width: 769px) and (max-width: 1000px) {
   .nav-logo .nav-logo-full {
     display: none;
   }
@@ -324,8 +324,18 @@ html.dark .nav.scrolled {
     display: none;
   }
 
+  .nav-logo .nav-logo-full {
+    height: 40px;
+  }
+
+  /* Keep the theme toggle on the right, next to the menu icon. */
+  .nav-actions {
+    margin-left: auto;
+  }
+
   .nav-hamburger {
     display: flex;
+    margin-left: var(--space-3);
   }
 
   .nav-inner {
