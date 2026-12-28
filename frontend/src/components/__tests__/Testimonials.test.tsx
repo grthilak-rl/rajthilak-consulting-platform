@@ -19,6 +19,13 @@ describe("Testimonials", () => {
     expect(screen.getByRole("link", { name: "Project: Demo" })).toHaveAttribute("href", "/portfolio/demo");
   });
 
+  it("links to the live site in a new tab when the project has one", () => {
+    show([item(1, { project: { title: "Demo", slug: "demo", live_url: "https://demo.example.com" } })]);
+    const link = screen.getByRole("link", { name: /^Project: Demo/ });
+    expect(link).toHaveAttribute("href", "https://demo.example.com");
+    expect(link).toHaveAttribute("target", "_blank");
+  });
+
   it("only shows arrows when there are more than six", () => {
     const { unmount } = show([1, 2, 3, 4, 5, 6].map((n) => item(n)));
     expect(screen.queryByRole("button")).toBeNull();

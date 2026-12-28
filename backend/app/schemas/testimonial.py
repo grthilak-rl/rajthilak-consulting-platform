@@ -44,6 +44,7 @@ class TestimonialSubmit(BaseModel):
 class TestimonialProject(BaseModel):
     title: str
     slug: str
+    live_url: Optional[str]
 
     model_config = {"from_attributes": True}
 

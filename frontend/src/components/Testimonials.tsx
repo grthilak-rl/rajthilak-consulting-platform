@@ -32,11 +32,25 @@ function TestimonialCard({ item, showProject }: { item: Testimonial; showProject
           <div className="tm-role">{item.role}, {item.company}</div>
         </div>
       </figcaption>
-      {showProject && item.project && (
+      {showProject && item.project && (item.project.live_url ? (
+        <a
+          href={item.project.live_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="tm-project"
+          aria-label={`Project: ${item.project.title} (opens the live site in a new tab)`}
+        >
+          Project: <span>{item.project.title}</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7" />
+            <polyline points="7 7 17 7 17 17" />
+          </svg>
+        </a>
+      ) : (
         <Link to={`/portfolio/${item.project.slug}`} className="tm-project">
           Project: <span>{item.project.title}</span>
         </Link>
-      )}
+      ))}
     </figure>
   );
 }

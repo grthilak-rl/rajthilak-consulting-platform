@@ -22,7 +22,12 @@ def upload_dir(tmp_path, monkeypatch):
 @pytest.fixture()
 def project(db):
     study = CaseStudy(
-        slug="demo", title="Demo", role="Dev", description="d", industry="SaaS"
+        slug="demo",
+        title="Demo",
+        role="Dev",
+        description="d",
+        industry="SaaS",
+        live_url="https://demo.example.com",
     )
     db.add(study)
     db.commit()
@@ -72,7 +77,11 @@ async def test_invite_to_approved(client, auth_headers, project):
     [item] = await _approved(client)
     assert item["name"] == "Jane Doe"
     assert item["verified"] is True
-    assert item["project"] == {"title": "Demo", "slug": "demo"}
+    assert item["project"] == {
+        "title": "Demo",
+        "slug": "demo",
+        "live_url": "https://demo.example.com",
+    }
     assert "token" not in item and "linkedin_url" not in item
 
     base = "/api/testimonials/approved?project_id="

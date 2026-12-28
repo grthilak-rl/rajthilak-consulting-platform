@@ -115,7 +115,7 @@ export default function TestimonialSubmit() {
                 </div>
                 <div className="form-group">
                   <label className="form-label" htmlFor="tm-role">Role</label>
-                  <input id="tm-role" name="role" className="form-input" maxLength={100} autoComplete="organization-title" placeholder="CTO" required />
+                  <input id="tm-role" name="role" className="form-input" maxLength={100} autoComplete="organization-title" placeholder="Your role" required />
                 </div>
               </div>
               <div className="form-group">

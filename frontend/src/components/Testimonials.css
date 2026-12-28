@@ -144,12 +144,19 @@
   color: var(--color-primary);
 }
 
+.tm-project svg {
+  margin-left: 4px;
+  vertical-align: -1px;
+  color: var(--color-primary);
+}
+
 .tm-project:hover span {
   text-decoration: underline;
 }
 
 html.dark .tm-avatar,
 html.dark .tm-project span,
+html.dark .tm-project svg,
 html.dark .tm-more {
   color: var(--color-primary-light);
 }

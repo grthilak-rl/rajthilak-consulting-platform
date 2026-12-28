@@ -145,7 +145,7 @@ export interface Testimonial {
   company: string;
   photo: string | null;
   testimonial_text: string;
-  project: { title: string; slug: string } | null;
+  project: { title: string; slug: string; live_url?: string | null } | null;
   created_at: string;
 }
 
