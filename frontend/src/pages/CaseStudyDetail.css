@@ -476,7 +476,7 @@
 }
 
 .detail-prose pre {
-  background: var(--color-bg);
+  background: var(--color-gray-100);
   color: var(--color-text);
   font-family: var(--font-mono, 'SF Mono', 'Fira Code', 'Cascadia Code', monospace);
   font-size: 0.8125rem;
@@ -615,6 +615,11 @@
 
   .detail-content-section {
     padding: var(--space-8) var(--space-5);
+  }
+
+  .detail-prose pre {
+    font-size: 0.75rem;
+    padding: var(--space-4);
   }
 
   .detail-gallery-grid {

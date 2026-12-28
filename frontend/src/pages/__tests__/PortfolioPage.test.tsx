@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import PortfolioPage from "../PortfolioPage";
@@ -20,6 +20,7 @@ function project(slug: string, featured: boolean) {
 
 describe("PortfolioPage", () => {
   beforeEach(() => {
+    // Left in place afterwards: page effects can still run during cleanup.
     vi.stubGlobal("IntersectionObserver", class {
       observe() {}
       unobserve() {}
@@ -27,7 +28,6 @@ describe("PortfolioPage", () => {
     });
     vi.mocked(fetchSiteContent).mockResolvedValue([]);
   });
-  afterEach(() => vi.unstubAllGlobals());
 
   it("lists every project that is not in the featured section, even if marked featured", async () => {
     vi.mocked(fetchCaseStudies).mockResolvedValue([

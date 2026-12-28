@@ -9,8 +9,8 @@ import './CaseStudyDetail.css';
 /** Wrap plain-text architecture content in <pre> if it isn't already HTML-wrapped */
 const wrapArchitecture = (html: string): string => {
   const trimmed = html.trim();
-  // Already contains block-level HTML — return as-is
-  if (/^<(pre|div|p|ul|ol|table)\b/i.test(trimmed)) return html;
+  // Has its own <pre> anywhere, or starts with block-level HTML — return as-is
+  if (/<pre\b/i.test(trimmed) || /^<(div|p|ul|ol|table)\b/i.test(trimmed)) return html;
   // Contains box-drawing characters or looks like fixed-width diagram — wrap in <pre>
   if (/[┌┐└┘├┤┬┴┼─│═║╔╗╚╝╠╣╦╩╬▶▸►▷→←↑↓]/.test(trimmed)) {
     return `<pre>${trimmed}</pre>`;
