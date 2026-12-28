@@ -20,9 +20,15 @@ def _clean_live_url(value: Optional[str]) -> Optional[str]:
 LiveUrl = Annotated[Optional[str], AfterValidator(_clean_live_url)]
 
 
+def _blank_to_none(value: Optional[str]) -> Optional[str]:
+    return (value or "").strip() or None
+
+
 class TechnologyItem(BaseModel):
     name: str
     category: str
+    # Stored in the case_studies.technologies JSON column, so no migration needed.
+    description: Annotated[Optional[str], AfterValidator(_blank_to_none)] = None
 
 
 class MetricItem(BaseModel):

@@ -25,6 +25,8 @@ const COLOR_OPTIONS = [
   "success", "accent",
 ];
 
+const TECH_DESCRIPTION_PLACEHOLDER = "What this tech does in this project (optional)";
+
 const EMPTY_FORM: CaseStudyFormData = {
   slug: "",
   title: "",
@@ -62,6 +64,7 @@ export default function CaseStudyForm() {
   // Temp inputs for array fields
   const [techInput, setTechInput] = useState("");
   const [techCategory, setTechCategory] = useState<string>("Language");
+  const [techDescription, setTechDescription] = useState("");
   const [metricValue, setMetricValue] = useState("");
   const [metricLabel, setMetricLabel] = useState("");
   const [featureInput, setFeatureInput] = useState("");
@@ -117,8 +120,16 @@ export default function CaseStudyForm() {
     const tech = techInput.trim();
     if (!tech) return;
     if (formData.technologies.some((t) => t.name === tech)) { setTechInput(""); return; }
-    setFormData((prev) => ({ ...prev, technologies: [...prev.technologies, { name: tech, category: techCategory }] }));
+    setFormData((prev) => ({ ...prev, technologies: [...prev.technologies, { name: tech, category: techCategory, description: techDescription.trim() || null }] }));
     setTechInput("");
+    setTechDescription("");
+  }
+
+  function setTechnologyDescription(index: number, description: string) {
+    setFormData((prev) => ({
+      ...prev,
+      technologies: prev.technologies.map((t, i) => (i === index ? { ...t, description } : t)),
+    }));
   }
 
   function removeTechnology(index: number) {
@@ -375,14 +386,34 @@ export default function CaseStudyForm() {
                   Add
                 </button>
               </div>
+              <input
+                type="text"
+                value={techDescription}
+                onChange={(e) => setTechDescription(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") { e.preventDefault(); addTechnology(); }
+                }}
+                aria-label="Description"
+                placeholder={TECH_DESCRIPTION_PLACEHOLDER}
+              />
               {formData.technologies.length > 0 && (
-                <div className="tag-list">
+                <div className="tech-list">
                   {formData.technologies.map((tech, i) => (
-                    <span key={i} className="tag">
-                      {tech.name}
-                      <span className="tag-category">{tech.category}</span>
-                      <button type="button" onClick={() => removeTechnology(i)}>×</button>
-                    </span>
+                    <div key={tech.name} className="tech-list-row">
+                      <span className="tag">
+                        {tech.name}
+                        <span className="tag-category">{tech.category}</span>
+                        <button type="button" onClick={() => removeTechnology(i)} aria-label={`Remove ${tech.name}`}>×</button>
+                      </span>
+                      <input
+                        type="text"
+                        value={tech.description ?? ""}
+                        onChange={(e) => setTechnologyDescription(i, e.target.value)}
+                        onKeyDown={(e) => { if (e.key === "Enter") e.preventDefault(); }}
+                        aria-label={`${tech.name} description`}
+                        placeholder={TECH_DESCRIPTION_PLACEHOLDER}
+                      />
+                    </div>
                   ))}
                 </div>
               )}

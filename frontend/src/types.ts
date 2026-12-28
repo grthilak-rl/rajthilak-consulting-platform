@@ -59,6 +59,7 @@ export interface Project {
 export interface TechnologyItem {
   name: string;
   category: string;
+  description?: string | null;
 }
 
 export interface GalleryItem {

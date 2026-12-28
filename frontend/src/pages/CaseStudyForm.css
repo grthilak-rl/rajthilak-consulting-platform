@@ -170,6 +170,25 @@
   flex-shrink: 0;
 }
 
+/* Added technologies: tag on the left, its description on the right */
+.tech-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.tech-list-row {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.tech-list-row .tag {
+  justify-self: start;
+}
+
 /* Metric Input */
 .metric-input-row {
   display: flex;
@@ -512,6 +531,28 @@
 
 /* Responsive */
 @media (max-width: 640px) {
+  /* Name on its own row, then category and Add */
+  .tag-input-row:has(select) {
+    flex-wrap: wrap;
+  }
+
+  .tag-input-row:has(select) input {
+    flex-basis: 100%;
+  }
+
+  .tag-input-row:has(select) select {
+    flex: 1;
+  }
+
+  .tech-list {
+    gap: var(--space-4);
+  }
+
+  .tech-list-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
   .cs-form-page {
     padding: var(--space-5);
   }

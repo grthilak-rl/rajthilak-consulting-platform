@@ -4,6 +4,7 @@ import Layout from '../components/Layout';
 import { fetchCaseStudy, fetchCaseStudies } from '../api/client';
 import type { CaseStudy } from '../types';
 import Skeleton from '../components/Skeleton';
+import TechTags from '../components/TechTags';
 import './CaseStudyDetail.css';
 
 /** Wrap plain-text architecture content in <pre> if it isn't already HTML-wrapped */
@@ -172,9 +173,7 @@ export default function CaseStudyDetail() {
             <p className="detail-description">{caseStudy.description}</p>
 
             <div className="detail-tech-list">
-              {caseStudy.technologies.map((tech) => (
-                <span key={tech.name} className="tech-badge">{tech.name}</span>
-              ))}
+              <TechTags technologies={caseStudy.technologies} />
             </div>
           </div>
 

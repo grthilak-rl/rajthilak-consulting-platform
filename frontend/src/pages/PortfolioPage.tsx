@@ -4,6 +4,7 @@ import Layout from '../components/Layout';
 import { fetchCaseStudies, fetchSiteContent } from '../api/client';
 import type { CaseStudy } from '../types';
 import Skeleton from '../components/Skeleton';
+import TechTags from '../components/TechTags';
 import useCountUp from '../hooks/useCountUp';
 import './PortfolioPage.css';
 
@@ -329,9 +330,7 @@ export default function PortfolioPage() {
                       <p className="featured-desc">{featuredProject.description}</p>
                     </div>
                     <div className="featured-tech">
-                      {featuredProject.technologies.map((tech) => (
-                        <span key={tech.name} className="tech-badge">{tech.name}</span>
-                      ))}
+                      <TechTags technologies={featuredProject.technologies} />
                     </div>
                     {featuredProject.metrics && (
                       <div className="featured-metrics">
@@ -359,9 +358,7 @@ export default function PortfolioPage() {
                   <div className="project-card-role">{project.role}</div>
                   <p className="project-card-desc">{project.description}</p>
                   <div className="project-card-footer">
-                    {project.technologies.map((tech) => (
-                      <span key={tech.name} className="tech-badge">{tech.name}</span>
-                    ))}
+                    <TechTags technologies={project.technologies} />
                   </div>
                 </div>
               ))}

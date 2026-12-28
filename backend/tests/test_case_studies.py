@@ -1,5 +1,7 @@
 import pytest
 
+from app.models.case_study import CaseStudy
+
 BASE = {
     "slug": "demo",
     "title": "Demo",
@@ -74,3 +76,33 @@ async def test_only_one_case_study_is_featured(client, auth_headers):
     )
     await client.patch(url, json={"title": "Newer"}, headers=auth_headers)
     assert await _featured_slugs(client) == ["a"]
+
+
+@pytest.mark.anyio
+async def test_technology_description_is_optional(client, auth_headers):
+    techs = [
+        {"name": "Redis", "category": "Tools", "description": " Caches sessions "},
+        {"name": "React", "category": "Framework"},
+        {"name": "Docker", "category": "Tools", "description": "  "},
+    ]
+    res = await _create(client, auth_headers, technologies=techs)
+    assert res.status_code == 201
+
+    async def descriptions():
+        res = await client.get("/api/public/case-studies/demo")
+        return [t["description"] for t in res.json()["technologies"]]
+
+    assert await descriptions() == ["Caches sessions", None, None]
+
+    techs[1]["description"] = "Renders the UI"
+    url = f"/api/admin/case-studies/{res.json()['id']}"
+    await client.patch(url, json={"technologies": techs}, headers=auth_headers)
+    assert await descriptions() == ["Caches sessions", "Renders the UI", None]
+
+
+@pytest.mark.anyio
+async def test_technologies_saved_before_descriptions_still_load(client, db):
+    db.add(CaseStudy(**BASE, technologies=[{"name": "Go", "category": "Language"}]))
+    db.commit()
+    res = await client.get("/api/public/case-studies")
+    assert res.json()[0]["technologies"][0]["description"] is None

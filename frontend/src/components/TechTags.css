@@ -1,0 +1,51 @@
+/* Base tag look comes from .tech-badge on each page. */
+button.tech-badge.tech-badge-info {
+  position: relative;
+  z-index: 1; /* above the link that covers the whole project card */
+  gap: 5px;
+  line-height: inherit;
+  border-color: var(--color-primary-light);
+}
+
+.tech-badge-info svg {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.tech-badge-info[aria-expanded='true'] {
+  background: var(--color-primary-50);
+  color: var(--color-primary);
+}
+
+html.dark .tech-badge-info svg,
+html.dark .tech-badge-info[aria-expanded='true'],
+html.dark button.tech-badge.tech-badge-info:hover {
+  color: var(--color-primary-light);
+}
+
+/* Takes a full row, so it sits directly below its tag. */
+.tech-description {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 100%;
+  padding: 2px 0 6px 10px;
+  border-left: 2px solid var(--color-primary-light);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+  animation: tech-description-in 0.2s ease;
+}
+
+@keyframes tech-description-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-description {
+    animation: none;
+  }
+}
