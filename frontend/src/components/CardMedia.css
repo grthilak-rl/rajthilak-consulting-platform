@@ -1,0 +1,36 @@
+/* Top of a project card: logo, else first gallery image, else nothing. */
+.card-media {
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.card-media img {
+  display: block;
+}
+
+.card-media-cover {
+  height: var(--card-cover-height, 160px);
+  background: var(--color-gray-100);
+}
+
+.card-media-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top; /* screenshots make most sense from the top */
+}
+
+/* Light in both themes, so logos with dark text stay readable. */
+.card-media-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  background: #F3F4F6;
+}
+
+.card-media-logo img {
+  height: 72px;
+  max-width: 100%;
+  object-fit: contain;
+}

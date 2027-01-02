@@ -141,6 +141,7 @@ describe("createCaseStudy", () => {
       description: "Desc",
       industry: "Tech",
       live_url: "",
+      logo_url: "",
       technologies: [{ name: "React", category: "Framework" }],
       featured: false,
       metrics: [],
@@ -152,8 +153,6 @@ describe("createCaseStudy", () => {
       challenges: "",
       impact: "",
       gallery: [],
-      visual_color: "primary",
-      visual_icon: "code",
       display_order: 0,
       is_active: true,
     };

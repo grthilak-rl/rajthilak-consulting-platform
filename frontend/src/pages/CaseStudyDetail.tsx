@@ -5,6 +5,7 @@ import { fetchCaseStudy, fetchCaseStudies, fetchTestimonials } from '../api/clie
 import type { CaseStudy, Testimonial } from '../types';
 import Skeleton from '../components/Skeleton';
 import TechTags from '../components/TechTags';
+import CardMedia from '../components/CardMedia';
 import Testimonials from '../components/Testimonials';
 import './CaseStudyDetail.css';
 
@@ -18,16 +19,6 @@ const wrapArchitecture = (html: string): string => {
     return `<pre>${trimmed}</pre>`;
   }
   return html;
-};
-
-const getIconEmoji = (icon: string) => {
-  switch (icon) {
-    case 'activity': return '📈';
-    case 'bar-chart': return '📊';
-    case 'cloud': return '☁️';
-    case 'microphone': return '🎤';
-    default: return '📁';
-  }
 };
 
 export default function CaseStudyDetail() {
@@ -121,9 +112,6 @@ export default function CaseStudyDetail() {
             <div className="detail-related-grid">
               {[0, 1].map((i) => (
                 <div key={i} className="related-card" style={{ pointerEvents: 'none' }}>
-                  <div className="related-card-visual" style={{ background: 'var(--color-gray-100)' }}>
-                    <Skeleton width={40} height={40} variant="circle" style={{ margin: 'auto' }} />
-                  </div>
                   <div className="related-card-body">
                     <Skeleton width={80} height={11} />
                     <Skeleton width="60%" height={18} style={{ marginTop: 8 }} />
@@ -352,9 +340,7 @@ export default function CaseStudyDetail() {
             <div className="detail-related-grid stagger-children visible">
               {relatedStudies.map((study) => (
                 <Link key={study.slug} to={`/portfolio/${study.slug}`} className="related-card">
-                  <div className={`related-card-visual visual-${study.visual.color}`}>
-                    <span className="related-icon">{getIconEmoji(study.visual.icon)}</span>
-                  </div>
+                  <CardMedia project={study} />
                   <div className="related-card-body">
                     <span className="related-industry">{study.industry}</span>
                     <h3>{study.title}</h3>

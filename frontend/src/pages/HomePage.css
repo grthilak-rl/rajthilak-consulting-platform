@@ -400,21 +400,6 @@
   transform: translateY(-3px);
 }
 
-.port-card-top {
-  height: 160px;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.port-card-top .card-icon {
-  font-size: 2.5rem;
-  position: relative;
-  z-index: 2;
-}
-
 .port-card-body {
   padding: var(--space-5);
 }
@@ -473,18 +458,6 @@
 
 .view-all-link:hover {
   gap: var(--space-3);
-}
-
-.visual-healthcare {
-  background: linear-gradient(135deg, #0f766e, #115e59);
-}
-
-.visual-telecom {
-  background: linear-gradient(135deg, #7c3aed, #5b21b6);
-}
-
-.visual-ai {
-  background: linear-gradient(135deg, #4F46E5, #3730A3);
 }
 
 @media (max-width: 1024px) {

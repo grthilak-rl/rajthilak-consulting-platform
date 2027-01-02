@@ -5,6 +5,7 @@ import { fetchCaseStudies, fetchTestimonials, fetchSiteContent } from '../api/cl
 import type { CaseStudy, Testimonial } from '../types';
 import Skeleton from '../components/Skeleton';
 import Testimonials from '../components/Testimonials';
+import CardMedia from '../components/CardMedia';
 import './HomePage.css';
 
 // Icon mapping helper
@@ -37,21 +38,6 @@ const getServiceIcon = (icon: string) => {
           <circle cx="12" cy="12" r="10"/>
         </svg>
       );
-  }
-};
-
-const getCaseStudyIcon = (icon: string) => {
-  switch (icon) {
-    case 'activity':
-      return '📈';
-    case 'bar-chart':
-      return '📊';
-    case 'cloud':
-      return '☁️';
-    case 'microphone':
-      return '🎤';
-    default:
-      return '📁';
   }
 };
 
@@ -261,7 +247,6 @@ export default function HomePage() {
             <div className="portfolio-grid">
               {[0, 1, 2].map((i) => (
                 <div key={i} className="port-card" style={{ pointerEvents: 'none' }}>
-                  <div className="port-card-top" style={{ background: 'var(--color-gray-100)' }} />
                   <div className="port-card-body">
                     <Skeleton width="50%" height={18} />
                     <Skeleton width="40%" height={13} style={{ marginTop: 4 }} />
@@ -281,9 +266,7 @@ export default function HomePage() {
               {featuredCaseStudies.length > 0 ? (
                 featuredCaseStudies.map((caseStudy) => (
                   <Link key={caseStudy.id} to={`/portfolio/${caseStudy.slug}`} className="port-card">
-                    <div className={`port-card-top visual-${caseStudy.visual.color}`}>
-                      <span className="card-icon">{getCaseStudyIcon(caseStudy.visual.icon)}</span>
-                    </div>
+                    <CardMedia project={caseStudy} />
                     <div className="port-card-body">
                       <h3>{caseStudy.title}</h3>
                       <div className="port-card-role">{caseStudy.role}</div>
@@ -300,9 +283,6 @@ export default function HomePage() {
                 <>
                   {/* Fallback hardcoded case studies if API fails */}
                   <div className="port-card">
-                    <div className="port-card-top visual-healthcare">
-                      <span className="card-icon">📈</span>
-                    </div>
                     <div className="port-card-body">
                       <h3>HIT Platform</h3>
                       <div className="port-card-role">Lead Backend Engineer</div>
@@ -318,9 +298,6 @@ export default function HomePage() {
                   </div>
 
                   <div className="port-card">
-                    <div className="port-card-top visual-telecom">
-                      <span className="card-icon">📊</span>
-                    </div>
                     <div className="port-card-body">
                       <h3>VAS Platform</h3>
                       <div className="port-card-role">Full Stack Developer</div>
@@ -336,9 +313,6 @@ export default function HomePage() {
                   </div>
 
                   <div className="port-card">
-                    <div className="port-card-top visual-ai">
-                      <span className="card-icon">🎤</span>
-                    </div>
                     <div className="port-card-body">
                       <h3>Ruth AI</h3>
                       <div className="port-card-role">AI/ML Engineer & Architect</div>

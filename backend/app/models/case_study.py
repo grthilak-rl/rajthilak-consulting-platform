@@ -16,6 +16,7 @@ class CaseStudy(Base):
     description = Column(Text, nullable=False)
     industry = Column(String, nullable=False)
     live_url = Column(String, nullable=True)
+    logo_url = Column(String, nullable=True)  # "/uploads/..."
     technologies = Column(JSON, nullable=False, default=list)
     featured = Column(Boolean, default=False, nullable=False)
     metrics = Column(JSON, nullable=True)  # [{"value": "60%", "label": "Faster"}]

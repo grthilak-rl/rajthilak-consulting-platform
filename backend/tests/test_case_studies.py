@@ -106,3 +106,27 @@ async def test_technologies_saved_before_descriptions_still_load(client, db):
     db.commit()
     res = await client.get("/api/public/case-studies")
     assert res.json()[0]["technologies"][0]["description"] is None
+
+
+@pytest.mark.anyio
+async def test_logo_round_trip(client, auth_headers):
+    res = await _create(client, auth_headers)
+    assert res.json()["logo_url"] is None
+    url = f"/api/admin/case-studies/{res.json()['id']}"
+
+    res = await client.patch(
+        url, json={"logo_url": "/uploads/a_Logo.SVG"}, headers=auth_headers
+    )
+    assert res.json()["logo_url"] == "/uploads/a_Logo.SVG"
+    res = await client.get("/api/public/case-studies")
+    assert res.json()[0]["logo_url"] == "/uploads/a_Logo.SVG"
+
+    res = await client.patch(url, json={"logo_url": None}, headers=auth_headers)
+    assert res.json()["logo_url"] is None
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("bad", ["/uploads/a.gif", "https://example.com/a.png"])
+async def test_logo_must_be_an_uploaded_image(client, auth_headers, bad):
+    res = await _create(client, auth_headers, logo_url=bad)
+    assert res.status_code == 400

@@ -386,6 +386,25 @@
   margin-top: 2px;
 }
 
+/* Logo or image runs to the card's edges, over its padding. */
+.project-card > .card-media,
+.featured-card > .card-media {
+  margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) var(--space-4);
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+}
+
+.project-card {
+  --card-cover-height: 180px;
+}
+
+.featured-card {
+  --card-cover-height: clamp(180px, 25vw, 320px);
+}
+
+.featured-card > .card-media {
+  margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) 0;
+}
+
 /* Compact project cards */
 .project-card {
   display: flex;
@@ -452,22 +471,6 @@
   padding: 3px 8px;
 }
 
-.visual-healthcare {
-  background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
-}
-
-.visual-telecom {
-  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
-}
-
-.visual-ai {
-  background: linear-gradient(135deg, #4F46E5 0%, #3730A3 100%);
-}
-
-.visual-fintech {
-  background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
-}
-
 @media (max-width: 768px) {
   .projects-section {
     padding: var(--space-4) var(--space-5) 0;
@@ -482,6 +485,10 @@
 
   .featured-card {
     padding: var(--space-5);
+  }
+
+  .featured-card > .card-media {
+    margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) 0;
   }
 
   .featured-metrics {

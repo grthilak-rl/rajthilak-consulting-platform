@@ -76,6 +76,7 @@ export interface CaseStudy {
   description: string;
   industry: string;
   live_url?: string | null;
+  logo_url?: string | null;
   technologies: TechnologyItem[];
   featured: boolean;
   metrics?: {
@@ -107,6 +108,7 @@ export interface CaseStudyFormData {
   description: string;
   industry: string;
   live_url: string;
+  logo_url: string;
   technologies: TechnologyItem[];
   featured: boolean;
   metrics: { value: string; label: string }[];
@@ -118,8 +120,6 @@ export interface CaseStudyFormData {
   challenges: string;
   impact: string;
   gallery: GalleryItem[];
-  visual_color: string;
-  visual_icon: string;
   display_order: number;
   is_active: boolean;
 }

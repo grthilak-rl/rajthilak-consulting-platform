@@ -15,16 +15,6 @@ const TECH_CATEGORIES = [
   "Language", "Framework", "Infrastructure", "Database", "Messaging", "AI & ML", "Tools",
 ];
 
-const ICON_OPTIONS = [
-  "code", "microphone", "activity", "bar-chart", "cloud",
-  "briefcase", "cpu", "database", "rocket", "shield",
-];
-
-const COLOR_OPTIONS = [
-  "primary", "ai", "healthcare", "telecom", "fintech",
-  "success", "accent",
-];
-
 const TECH_DESCRIPTION_PLACEHOLDER = "What this tech does in this project (optional)";
 
 const EMPTY_FORM: CaseStudyFormData = {
@@ -34,6 +24,7 @@ const EMPTY_FORM: CaseStudyFormData = {
   description: "",
   industry: "",
   live_url: "",
+  logo_url: "",
   technologies: [],
   featured: false,
   metrics: [],
@@ -45,8 +36,6 @@ const EMPTY_FORM: CaseStudyFormData = {
   challenges: "",
   impact: "",
   gallery: [],
-  visual_color: "primary",
-  visual_icon: "code",
   display_order: 0,
   is_active: true,
 };
@@ -68,6 +57,8 @@ export default function CaseStudyForm() {
   const [metricValue, setMetricValue] = useState("");
   const [metricLabel, setMetricLabel] = useState("");
   const [featureInput, setFeatureInput] = useState("");
+  const [logoUploading, setLogoUploading] = useState(false);
+  const [logoError, setLogoError] = useState("");
   const [galleryCaption, setGalleryCaption] = useState("");
   const [galleryType, setGalleryType] = useState<GalleryItem["type"]>("screenshot");
   const [galleryUploading, setGalleryUploading] = useState(false);
@@ -84,6 +75,7 @@ export default function CaseStudyForm() {
           description: cs.description,
           industry: cs.industry,
           live_url: cs.live_url || "",
+          logo_url: cs.logo_url || "",
           technologies: cs.technologies,
           featured: cs.featured,
           metrics: cs.metrics || [],
@@ -95,8 +87,6 @@ export default function CaseStudyForm() {
           challenges: cs.challenges || "",
           impact: cs.impact || "",
           gallery: cs.gallery || [],
-          visual_color: cs.visual.color,
-          visual_icon: cs.visual.icon,
           display_order: cs.display_order,
           is_active: cs.is_active,
         });
@@ -171,6 +161,26 @@ export default function CaseStudyForm() {
     }));
   }
 
+  async function handleLogoSelect(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setLogoError("");
+    if (!/\.(jpe?g|png|webp|svg)$/i.test(file.name)) {
+      setLogoError("Please choose a JPG, PNG, WebP or SVG image.");
+      return;
+    }
+    setLogoUploading(true);
+    try {
+      const { url } = await uploadFile(file);
+      handleChange("logo_url", url);
+    } catch (err) {
+      setLogoError((err as Error).message);
+    } finally {
+      setLogoUploading(false);
+    }
+  }
+
   async function handleGalleryFileSelect(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -207,6 +217,7 @@ export default function CaseStudyForm() {
       ...formData,
       metrics: formData.metrics.length > 0 ? formData.metrics : [],
       live_url: formData.live_url.trim() || null,
+      logo_url: formData.logo_url || null,
       problem: formData.problem || null,
       solution: formData.solution || null,
       role_description: formData.role_description || null,
@@ -343,6 +354,26 @@ export default function CaseStudyForm() {
                   placeholder="https://example.com"
                 />
                 <span className="field-hint">Public link to the live project (optional)</span>
+              </div>
+              <div className="cs-form-field full-width">
+                <label htmlFor="project_logo">Project Logo</label>
+                {formData.logo_url && (
+                  <div className="logo-preview">
+                    <img src={formData.logo_url} alt="Project logo preview" />
+                    <button type="button" onClick={() => handleChange("logo_url", "")}>Remove logo</button>
+                  </div>
+                )}
+                <input
+                  id="project_logo"
+                  type="file"
+                  accept=".jpg,.jpeg,.png,.webp,.svg"
+                  onChange={handleLogoSelect}
+                  disabled={logoUploading || saving}
+                />
+                {logoError && <span className="logo-error" role="alert">{logoError}</span>}
+                <span className="field-hint">
+                  {logoUploading ? "Uploading…" : "JPG, PNG, WebP, or SVG (optional, max 10 MB). Shown at the top of the project card; without one, the first gallery image is used."}
+                </span>
               </div>
               <div className="cs-form-field full-width">
                 <label htmlFor="description">Description</label>
@@ -618,36 +649,10 @@ export default function CaseStudyForm() {
             </div>
           </div>
 
-          {/* Visual Settings */}
+          {/* Display Settings */}
           <div className="cs-form-section">
-            <h2>Visual Settings</h2>
+            <h2>Display Settings</h2>
             <div className="cs-form-grid">
-              <div className="cs-form-field">
-                <label>Color Theme</label>
-                <div className="color-picker">
-                  {COLOR_OPTIONS.map((color) => (
-                    <button
-                      key={color}
-                      type="button"
-                      className={`color-option color-${color}${formData.visual_color === color ? " active" : ""}`}
-                      onClick={() => handleChange("visual_color", color)}
-                      title={color}
-                    />
-                  ))}
-                </div>
-              </div>
-              <div className="cs-form-field">
-                <label htmlFor="visual_icon">Icon</label>
-                <select
-                  id="visual_icon"
-                  value={formData.visual_icon}
-                  onChange={(e) => handleChange("visual_icon", e.target.value)}
-                >
-                  {ICON_OPTIONS.map((icon) => (
-                    <option key={icon} value={icon}>{icon}</option>
-                  ))}
-                </select>
-              </div>
               <div className="cs-form-field">
                 <label htmlFor="display_order">Display Order</label>
                 <input
@@ -688,7 +693,7 @@ export default function CaseStudyForm() {
           {/* Actions */}
           <div className="cs-form-actions">
             <Link to="/admin/portfolio" className="btn-cancel">Cancel</Link>
-            <button type="submit" className="btn-save" disabled={saving}>
+            <button type="submit" className="btn-save" disabled={saving || logoUploading}>
               {saving ? "Saving…" : isEditMode ? "Update Project" : "Create Project"}
             </button>
           </div>

@@ -273,6 +273,42 @@
   color: var(--color-error);
 }
 
+/* Project logo. Light in both themes, like the project cards. */
+.logo-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.logo-preview img {
+  height: 72px;
+  min-width: 72px;
+  max-width: min(260px, 60%);
+  padding: var(--space-2);
+  object-fit: contain;
+  background: #F3F4F6;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.logo-preview button {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.logo-preview button:hover,
+.logo-error {
+  color: var(--color-error);
+}
+
+.logo-error {
+  font-size: 0.8125rem;
+}
+
 /* Gallery */
 .gallery-input-row {
   display: flex;
@@ -381,36 +417,6 @@
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
-
-/* Color Picker */
-.color-picker {
-  display: flex;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-}
-
-.color-option {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-md);
-  border: 2px solid var(--color-border);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.color-option.active {
-  border-color: var(--color-text);
-  transform: scale(1.15);
-  box-shadow: var(--shadow-md);
-}
-
-.color-option.color-primary { background: var(--color-primary); }
-.color-option.color-ai { background: linear-gradient(135deg, #4F46E5, #3730A3); }
-.color-option.color-healthcare { background: linear-gradient(135deg, #0f766e, #115e59); }
-.color-option.color-telecom { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
-.color-option.color-fintech { background: linear-gradient(135deg, #ea580c, #c2410c); }
-.color-option.color-success { background: var(--color-success); }
-.color-option.color-accent { background: var(--color-accent); }
 
 /* Checkboxes */
 .cs-form-checkboxes {

@@ -1,3 +1,4 @@
+import re
 from datetime import datetime
 from typing import Annotated, Optional
 from urllib.parse import urlsplit
@@ -22,6 +23,16 @@ LiveUrl = Annotated[Optional[str], AfterValidator(_clean_live_url)]
 
 def _blank_to_none(value: Optional[str]) -> Optional[str]:
     return (value or "").strip() or None
+
+
+def _clean_logo_url(value: Optional[str]) -> Optional[str]:
+    value = _blank_to_none(value)
+    if value and not re.fullmatch(r"/uploads/[^/]+\.(jpe?g|png|webp|svg)", value, re.I):
+        raise ValueError("Project logo must be an uploaded JPG, PNG, WebP or SVG image")
+    return value
+
+
+LogoUrl = Annotated[Optional[str], AfterValidator(_clean_logo_url)]
 
 
 class TechnologyItem(BaseModel):
@@ -55,6 +66,7 @@ class CaseStudyResponse(BaseModel):
     description: str
     industry: str
     live_url: Optional[str] = None
+    logo_url: Optional[str] = None
     technologies: list[TechnologyItem]
     featured: bool
     metrics: Optional[list[MetricItem]] = None
@@ -82,6 +94,7 @@ class CaseStudyResponse(BaseModel):
             description=obj.description,
             industry=obj.industry,
             live_url=obj.live_url,
+            logo_url=obj.logo_url,
             technologies=obj.technologies or [],
             featured=obj.featured,
             metrics=obj.metrics,
@@ -107,6 +120,7 @@ class CaseStudyAdminResponse(BaseModel):
     description: str
     industry: str
     live_url: Optional[str] = None
+    logo_url: Optional[str] = None
     technologies: list[TechnologyItem]
     featured: bool
     metrics: Optional[list[MetricItem]] = None
@@ -136,6 +150,7 @@ class CaseStudyAdminResponse(BaseModel):
             description=obj.description,
             industry=obj.industry,
             live_url=obj.live_url,
+            logo_url=obj.logo_url,
             technologies=obj.technologies or [],
             featured=obj.featured,
             metrics=obj.metrics,
@@ -162,6 +177,7 @@ class CaseStudyCreate(BaseModel):
     description: str
     industry: str
     live_url: LiveUrl = None
+    logo_url: LogoUrl = None
     technologies: list[TechnologyItem] = []
     featured: bool = False
     metrics: Optional[list[MetricItem]] = None
@@ -186,6 +202,7 @@ class CaseStudyUpdate(BaseModel):
     description: Optional[str] = None
     industry: Optional[str] = None
     live_url: LiveUrl = None
+    logo_url: LogoUrl = None
     technologies: Optional[list[TechnologyItem]] = None
     featured: Optional[bool] = None
     metrics: Optional[list[MetricItem]] = None

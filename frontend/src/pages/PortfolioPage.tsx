@@ -5,6 +5,7 @@ import { fetchCaseStudies, fetchSiteContent } from '../api/client';
 import type { CaseStudy } from '../types';
 import Skeleton from '../components/Skeleton';
 import TechTags from '../components/TechTags';
+import CardMedia from '../components/CardMedia';
 import useCountUp from '../hooks/useCountUp';
 import './PortfolioPage.css';
 
@@ -321,6 +322,7 @@ export default function PortfolioPage() {
                 <>
                   <div className="section-label">Featured Project</div>
                   <div className="featured-card">
+                    <CardMedia project={featuredProject} />
                     <div>
                       <div className="featured-badge">
                         ⭐ Featured
@@ -353,6 +355,7 @@ export default function PortfolioPage() {
               )}
               {regularProjects.map((project) => (
                 <div key={project.id} className="project-card">
+                  <CardMedia project={project} />
                   <span className="project-card-industry">{project.industry}</span>
                   <CardTitle project={project} className="project-card-title" />
                   <div className="project-card-role">{project.role}</div>

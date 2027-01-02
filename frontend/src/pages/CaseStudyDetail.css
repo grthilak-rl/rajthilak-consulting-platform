@@ -363,17 +363,6 @@
   border-color: var(--color-primary-light);
 }
 
-.related-card-visual {
-  height: 140px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.related-icon {
-  font-size: 2rem;
-}
-
 .related-card-body {
   padding: var(--space-5);
 }
@@ -560,20 +549,6 @@
 
 .gallery-figure.gallery-architecture {
   grid-column: 1 / -1;
-}
-
-/* Visual color classes (same as portfolio) */
-.visual-healthcare {
-  background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
-}
-.visual-telecom {
-  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
-}
-.visual-ai {
-  background: linear-gradient(135deg, #4F46E5 0%, #3730A3 100%);
-}
-.visual-fintech {
-  background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
 }
 
 /* ============================================
