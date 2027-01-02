@@ -20,7 +20,6 @@
   object-position: top; /* screenshots make most sense from the top */
 }
 
-/* Light in both themes, so logos with dark text stay readable. */
 .card-media-logo {
   display: flex;
   align-items: center;
@@ -33,4 +32,14 @@
   height: 72px;
   max-width: 100%;
   object-fit: contain;
+}
+
+html.dark .card-media-logo {
+  background: #232B3B; /* a step lighter than the card */
+}
+
+/* Dark artwork with no background of its own would disappear on the dark
+   panel: make it light, keeping its hues. */
+html.dark .card-media-logo img.logo-dark-art {
+  filter: invert(1) hue-rotate(180deg);
 }

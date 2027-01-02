@@ -273,7 +273,7 @@
   color: var(--color-error);
 }
 
-/* Project logo. Light in both themes, like the project cards. */
+/* Project logo. Light in both themes, to show the file as uploaded. */
 .logo-preview {
   display: flex;
   align-items: center;
