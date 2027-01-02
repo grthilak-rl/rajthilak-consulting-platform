@@ -103,7 +103,8 @@ const DEFAULT_TECH_STACK_META: TechStackFormMeta = {
   categories: [
     { name: "Backend & APIs", techs: ["Python", "FastAPI", "Java", "Spring Boot"] },
     { name: "Frontend", techs: ["React", "TypeScript", "Next.js", "Vue.js"] },
-    { name: "Data & Messaging", techs: ["PostgreSQL", "Redis", "Kafka", "MongoDB"] },
+    { name: "Database", techs: ["PostgreSQL", "Redis", "MongoDB"] },
+    { name: "Messaging", techs: ["Kafka"] },
     { name: "Cloud & DevOps", techs: ["AWS", "Docker", "Kubernetes", "Terraform"] },
     { name: "AI & ML", techs: ["OpenAI", "LangChain", "Pinecone", "Hugging Face"] },
     { name: "Tools & Practices", techs: ["Git", "pytest", "Jest", "OpenAPI"] },

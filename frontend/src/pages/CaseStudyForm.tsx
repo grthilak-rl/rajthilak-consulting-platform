@@ -12,7 +12,7 @@ import type { CaseStudyFormData, GalleryItem } from "../types";
 import "./CaseStudyForm.css";
 
 const TECH_CATEGORIES = [
-  "Language", "Framework", "Infrastructure", "Data & Messaging", "AI & ML", "Tools",
+  "Language", "Framework", "Infrastructure", "Database", "Messaging", "AI & ML", "Tools",
 ];
 
 const ICON_OPTIONS = [

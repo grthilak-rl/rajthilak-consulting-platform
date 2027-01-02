@@ -63,7 +63,8 @@ const TECH_STACK_DEFAULTS: TechStackData = {
   categories: [
     { name: "Backend & APIs", techs: ["Python", "FastAPI", "Java", "Spring Boot", "Node.js", "GraphQL"] },
     { name: "Frontend", techs: ["React", "TypeScript", "Next.js", "Vue.js", "TailwindCSS"] },
-    { name: "Data & Messaging", techs: ["PostgreSQL", "Redis", "Kafka", "MongoDB"] },
+    { name: "Database", techs: ["PostgreSQL", "Redis", "MongoDB"] },
+    { name: "Messaging", techs: ["Kafka"] },
     { name: "Cloud & DevOps", techs: ["AWS", "Docker", "Kubernetes", "Terraform", "GitHub Actions"] },
     { name: "AI & ML", techs: ["OpenAI", "LangChain", "Pinecone", "Hugging Face"] },
     { name: "Tools & Practices", techs: ["Git", "pytest", "Jest", "OpenAPI"] },

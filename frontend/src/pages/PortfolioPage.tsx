@@ -18,7 +18,7 @@ const PORTFOLIO_DEFAULTS = {
 };
 
 /** Order in which categories appear in the skills section */
-const CATEGORY_ORDER = ["Language", "Framework", "Infrastructure", "Data & Messaging", "AI & ML", "Tools"];
+const CATEGORY_ORDER = ["Language", "Framework", "Infrastructure", "Database", "Messaging", "AI & ML", "Tools"];
 
 /** Card title: the link covers the whole card, with the live-site icon above it. */
 function CardTitle({ project, className }: { project: CaseStudy; className: string }) {
@@ -84,14 +84,14 @@ export default function PortfolioPage() {
               id: 'hit-platform', slug: 'hit-platform', title: 'HIT Platform', role: 'Lead Backend Engineer',
               description: 'A healthcare information technology platform designed to streamline clinical workflows, improve patient data management, and enable seamless interoperability across hospital systems.',
               industry: 'Healthcare',
-              technologies: [{ name: 'Python', category: 'Language' }, { name: 'FastAPI', category: 'Framework' }, { name: 'React', category: 'Framework' }, { name: 'PostgreSQL', category: 'Data & Messaging' }, { name: 'Docker', category: 'Infrastructure' }],
+              technologies: [{ name: 'Python', category: 'Language' }, { name: 'FastAPI', category: 'Framework' }, { name: 'React', category: 'Framework' }, { name: 'PostgreSQL', category: 'Database' }, { name: 'Docker', category: 'Infrastructure' }],
               featured: false, visual: { color: 'healthcare', icon: 'activity' }, display_order: 1, is_active: true,
             },
             {
               id: 'vas-platform', slug: 'vas-platform', title: 'VAS Platform', role: 'Full Stack Developer',
               description: 'A value-added services platform enabling telecom operators to deliver digital content, subscription management, and billing integration at scale for millions of subscribers.',
               industry: 'Telecom',
-              technologies: [{ name: 'Java', category: 'Language' }, { name: 'Spring Boot', category: 'Framework' }, { name: 'Kafka', category: 'Data & Messaging' }, { name: 'Redis', category: 'Data & Messaging' }, { name: 'AWS', category: 'Infrastructure' }],
+              technologies: [{ name: 'Java', category: 'Language' }, { name: 'Spring Boot', category: 'Framework' }, { name: 'Kafka', category: 'Messaging' }, { name: 'Redis', category: 'Database' }, { name: 'AWS', category: 'Infrastructure' }],
               featured: false, visual: { color: 'telecom', icon: 'bar-chart' }, display_order: 2, is_active: true,
             },
             {
