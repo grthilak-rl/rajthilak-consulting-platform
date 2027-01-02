@@ -1,74 +1,22 @@
 /* ============================================
-   PAGE HEADER
-   ============================================ */
-.page-header {
-  padding: calc(72px + var(--space-16)) var(--space-8) var(--space-12);
-  background: linear-gradient(180deg, var(--color-primary-50) 0%, var(--color-bg) 100%);
-  text-align: center;
-  position: relative;
-}
-
-.page-header::before {
-  content: '';
-  position: absolute;
-  top: -200px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 600px;
-  height: 600px;
-  border-radius: 50%;
-  background: rgba(79,70,229,0.05);
-  filter: blur(80px);
-}
-
-.page-header .overline {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-primary);
-  margin-bottom: var(--space-3);
-  position: relative;
-}
-
-.page-header h1 {
-  font-size: 2.5rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-  margin-bottom: var(--space-3);
-  position: relative;
-}
-
-.page-header .subtitle {
-  font-size: 1.125rem;
-  color: var(--color-text-secondary);
-  max-width: 520px;
-  margin: 0 auto;
-  position: relative;
-}
-
-@media (max-width: 768px) {
-  .page-header {
-    padding: calc(72px + var(--space-12)) var(--space-5) var(--space-10);
-  }
-
-  .page-header h1 {
-    font-size: 2rem;
-  }
-}
-
-/* ============================================
    FORM LAYOUT
    ============================================ */
 .form-layout {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: var(--space-10) var(--space-8) var(--space-20);
+  padding: calc(72px + var(--space-8)) var(--space-8) var(--space-20); /* clears the fixed navbar */
   display: grid;
   grid-template-columns: 1fr 360px;
-  gap: var(--space-10);
+  gap: var(--space-6) var(--space-10);
   align-items: start;
+}
+
+.form-page-title {
+  grid-column: 1 / -1;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
 .form-card {
@@ -81,12 +29,12 @@
 
 @media (max-width: 1024px) {
   .form-layout {
-    grid-template-columns: 1fr;
-    padding: var(--space-8) var(--space-5) var(--space-16);
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(72px + var(--space-6)) var(--space-5) var(--space-16);
   }
 
-  .form-sidebar {
-    order: -1;
+  .form-page-title {
+    font-size: 1.75rem;
   }
 }
 
@@ -335,7 +283,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-8);
+  padding: calc(72px + var(--space-6)) var(--space-8) var(--space-12);
   text-align: center;
 }
 

@@ -38,12 +38,10 @@ html.section-scroll .page-transition > .section-last:not(:first-child) > section
 }
 
 html.section-scroll .page-transition > .home-hero,
-html.section-scroll .section-last > .success-page,
 html.section-scroll .section-last > .notfound {
   align-items: safe center;
 }
 
-html.section-scroll .section-last > .success-page,
 html.section-scroll .section-last > .notfound {
   padding-top: calc(var(--nav-height) + var(--space-6));
 }

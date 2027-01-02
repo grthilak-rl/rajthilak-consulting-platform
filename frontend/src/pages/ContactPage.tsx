@@ -93,14 +93,13 @@ export default function ContactPage() {
   }
 
   // The form is scrolled down when submitted; show the thank-you from the top.
-  // scrollIntoView also resets the section's own scroll on short screens.
   useEffect(() => {
     if (success) successRef.current?.scrollIntoView?.({ block: 'start', behavior: 'instant' });
   }, [success]);
 
   if (success) {
     return (
-      <Layout>
+      <Layout sectionScroll={false}>
         <section className="success-page" ref={successRef}>
           <div className="success-page-content animate-in">
             <div className="success-icon">
@@ -156,18 +155,11 @@ export default function ContactPage() {
   }
 
   return (
-    <Layout>
-      {/* Page Header */}
-      <section className="page-header">
-        <div className="overline animate-in">Get in Touch</div>
-        <h1 className="animate-in delay-1">Submit a Requirement</h1>
-        <p className="subtitle animate-in delay-2">
-          Tell me about your project and I will get back to you within 24 hours with a plan of action.
-        </p>
-      </section>
-
+    <Layout sectionScroll={false}>
       {/* Form Layout */}
       <section className="form-layout">
+        <h1 className="form-page-title">Submit a Requirement</h1>
+
         {/* Main Form */}
         <div className="form-card">
             <form onSubmit={handleSubmit}>
