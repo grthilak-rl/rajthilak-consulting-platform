@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { register, setToken } from "../api/client";
 import Logo from "../components/Logo";
+import PasswordInput from "../components/PasswordInput";
 import "./Register.css";
 
 export default function Register() {
@@ -86,10 +87,9 @@ export default function Register() {
 
           <div className="form-group">
             <label className="form-label" htmlFor="register-password">Password</label>
-            <input
+            <PasswordInput
               id="register-password"
               className="form-input"
-              type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Minimum 8 characters"
@@ -100,10 +100,9 @@ export default function Register() {
 
           <div className="form-group">
             <label className="form-label" htmlFor="register-confirm">Confirm Password</label>
-            <input
+            <PasswordInput
               id="register-confirm"
               className="form-input"
-              type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Repeat your password"

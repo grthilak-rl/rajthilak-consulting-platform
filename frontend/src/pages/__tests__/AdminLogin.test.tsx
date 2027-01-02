@@ -79,7 +79,7 @@ describe("AdminLogin", () => {
     await user.click(screen.getByRole("button", { name: "Sign In" }));
 
     await waitFor(() => {
-      const btn = screen.getByRole("button");
+      const btn = screen.getByRole("button", { name: /Signing in/ });
       expect(btn).toBeDisabled();
       expect(btn).toHaveTextContent(/Signing in/);
     });

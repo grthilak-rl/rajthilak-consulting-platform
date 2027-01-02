@@ -10,6 +10,7 @@ import {
   setToken,
 } from "../api/client";
 import type { UserInfo, UserRole } from "../types";
+import PasswordInput from "../components/PasswordInput";
 import "./UserManagement.css";
 
 const ROLE_OPTIONS: UserRole[] = ["admin", "editor", "client"];
@@ -242,10 +243,9 @@ export default function UserManagement() {
               </div>
               <div className="form-group">
                 <label className="form-label" htmlFor="new-password">Password</label>
-                <input
+                <PasswordInput
                   id="new-password"
                   className="form-input"
-                  type="password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Minimum 8 characters"

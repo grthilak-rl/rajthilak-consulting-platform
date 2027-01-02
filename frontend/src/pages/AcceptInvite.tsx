@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getInviteInfo, acceptInvite, setToken } from "../api/client";
+import PasswordInput from "../components/PasswordInput";
 import "./AcceptInvite.css";
 
 type InviteState = "loading" | "ready" | "invalid" | "already_accepted";
@@ -159,10 +160,9 @@ export default function AcceptInvite() {
 
           <div className="form-group">
             <label className="form-label" htmlFor="invite-password">Password</label>
-            <input
+            <PasswordInput
               id="invite-password"
               className="form-input"
-              type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Minimum 8 characters"
@@ -173,10 +173,9 @@ export default function AcceptInvite() {
 
           <div className="form-group">
             <label className="form-label" htmlFor="invite-confirm">Confirm Password</label>
-            <input
+            <PasswordInput
               id="invite-confirm"
               className="form-input"
-              type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Repeat your password"

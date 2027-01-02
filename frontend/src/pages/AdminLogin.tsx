@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { login, setToken } from "../api/client";
 import Logo from "../components/Logo";
+import PasswordInput from "../components/PasswordInput";
 import "./AdminLogin.css";
 
 export default function AdminLogin() {
@@ -68,10 +69,9 @@ export default function AdminLogin() {
 
           <div className="form-group">
             <label htmlFor="password" className="form-label">Password</label>
-            <input
+            <PasswordInput
               id="password"
               className="form-input"
-              type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
